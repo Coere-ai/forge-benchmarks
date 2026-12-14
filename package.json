@@ -1,0 +1,30 @@
+{
+  "name": "forge-benchmarks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproducible LoCoMo runs of Coere Forge, Mem0 open source and Mem0 v3 Platform: the runner, the raw results and the scripts that recompute every published number.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "locomo": "tsx src/cli.ts",
+    "recompute": "tsx scripts/recompute.ts",
+    "join": "tsx scripts/join-locomo.ts",
+    "check:prompts": "tsx scripts/check-mem0-prompts.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "better-sqlite3": "12.6.2",
+    "compromise": "14.21.0",
+    "mem0ai": "3.3.1",
+    "openai": "7.64.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}

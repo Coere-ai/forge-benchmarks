@@ -1,0 +1,62 @@
+{
+  "id": "0363416c-62c1-40ae-b058-e7bc6cdfce89",
+  "short": "0363416c",
+  "system": "mem0-oss",
+  "label": "Mem0 open source (mem0ai 3.3.1), Claude Haiku 5.5 build",
+  "status": "done",
+  "startedAt": "2026-12-11T02:38:29.904Z",
+  "finishedAt": "2026-12-11T03:42:45.584Z",
+  "dataset": {
+    "name": "LoCoMo locomo10.json",
+    "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "categories": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "questions": 1540,
+    "conversations": 10,
+    "seed": 1
+  },
+  "answerModel": "gpt-4o-mini",
+  "judgeModel": "gpt-4o-mini",
+  "prompts": "Mem0 evaluation code at mem0ai/mem0@aae5989: ANSWER_PROMPT (answer), ACCURACY_PROMPT (judge, JSON mode)",
+  "temperature": 0,
+  "mode": "memory",
+  "location": "one location: every system was called from the same harness host",
+  "concurrency": 3,
+  "questionWidth": 4,
+  "passes": 3,
+  "versions": {
+    "mem0ai": "3.3.1",
+    "mem0Llm": "claude-haiku-5-5 (mem0ai's anthropic provider; temperature dropped and thinking disabled, see src/engines/mem0-oss.ts anthropicBody)",
+    "embedder": "text-embedding-3-small"
+  },
+  "answerJudgeUsage": {
+    "calls": 3080,
+    "micros": 508070,
+    "inputTokens": 3308119,
+    "cachedTokens": 11264,
+    "outputTokens": 18222
+  },
+  "build": {
+    "engineAnthropic": {
+      "calls": 7687,
+      "micros": 11340170,
+      "inputTokens": 107692310,
+      "cachedTokens": 0,
+      "outputTokens": 1141100
+    },
+    "engineOpenai": {
+      "calls": 26935,
+      "micros": 21070,
+      "inputTokens": 1140649
+    },
+    "engineNote": "Mem0's own Claude calls (its adds' extraction) and OpenAI embeddings (adds and searches). One redeploy (pickups 1) re-added three conversations' unfinished sessions: a clean run makes 6,022 add calls, so about 1,665 were repeats.",
+    "pickups": 1,
+    "sessionsAdded": 544,
+    "addsFailed": 1
+  },
+  "harness": "Coere's benchmark harness (the runner in src/ is its port); see README for how each system was called"
+}

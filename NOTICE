@@ -1,0 +1,31 @@
+This repository is MIT licensed (see LICENSE), except for the parts below,
+which keep their own licenses.
+
+1. Mem0 evaluation prompts and custom instructions
+   Files: src/prompts.ts (MEM0_JUDGE, MEM0_ANSWER),
+          src/engines/mem0-oss.ts (MEM0_CUSTOM_INSTRUCTIONS)
+   Source: https://github.com/mem0ai/mem0, commit aae5989,
+           evaluation/metrics/llm_judge.py (ACCURACY_PROMPT),
+           evaluation/prompts.py (ANSWER_PROMPT),
+           evaluation/src/memzero/add.py (custom_instructions)
+   License: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+   Copyright Mem0. Copied verbatim; `npm run check:prompts` verifies them
+   against the source. The surrounding code that renders them is new.
+
+2. Porter stemmer
+   File: src/porter.ts
+   A TypeScript port of NLTK's Porter stemmer (nltk/stem/porter.py,
+   NLTK_EXTENSIONS mode), https://github.com/nltk/nltk
+   License: Apache License 2.0. Copyright NLTK Project.
+
+3. LoCoMo (not included)
+   https://github.com/snap-research/locomo, CC BY-NC 4.0
+   (https://creativecommons.org/licenses/by-nc/4.0/). This repository
+   does not contain the dataset. The runner and `npm run join` download it
+   at run time from a pinned commit and check its SHA-256. The result rows
+   refer to questions by id only. If you redistribute data produced with
+   `npm run join`, LoCoMo's license applies to it.
+
+4. npm dependencies (mem0ai, openai, better-sqlite3, compromise and their
+   dependencies) are installed by npm under their own licenses and are not
+   part of this repository.

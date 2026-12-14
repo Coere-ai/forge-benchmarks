@@ -1,0 +1,76 @@
+{
+  "$comment": "Every setting of the LoCoMo runs shown on coere.ai, as they ran on 9 to 11 December 2026 (UTC). The runner reads this file; change it only to run a different experiment, and say so when you publish its numbers.",
+  "dataset": {
+    "name": "LoCoMo (locomo10.json)",
+    "url": "https://raw.githubusercontent.com/snap-research/locomo/cbfbc1dba6bc53d00625212a0f22d55ffee7c1fc/data/locomo10.json",
+    "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "bytes": 2805274,
+    "license": "CC BY-NC 4.0 (downloaded at run time, never stored in this repository)",
+    "categories": [1, 2, 3, 4],
+    "conversations": null,
+    "questions": null,
+    "expectedQuestions": 1540
+  },
+  "answer": {
+    "model": "gpt-4o-mini",
+    "temperature": 0,
+    "maxCompletionTokens": 1000,
+    "prompt": "Mem0 evaluation/prompts.py ANSWER_PROMPT at mem0ai/mem0@aae5989, rendered as src/memzero/search.py renders it, sent as the only message, role system"
+  },
+  "judge": {
+    "model": "gpt-4o-mini",
+    "temperature": 0,
+    "maxCompletionTokens": 200,
+    "responseFormat": "json_object",
+    "prompt": "Mem0 evaluation/metrics/llm_judge.py ACCURACY_PROMPT at mem0ai/mem0@aae5989, one user message",
+    "verdict": "the reply's JSON label == CORRECT; with no JSON label, the one label word; both or neither counts as wrong"
+  },
+  "runner": {
+    "concurrency": { "coere-forge": 4, "mem0-oss": 3, "mem0-platform": 3 },
+    "concurrencyNote": "Conversations processed side by side. The site's Coere Forge runs used 4, every Mem0 run 3, so start-to-finish times are not compared; the build-time figure sums per-conversation times, which running more side by side does not shorten.",
+    "questionWidth": 4,
+    "passes": 3,
+    "retryPauseMs": 30000,
+    "openaiMaxRetries": 8,
+    "openaiTimeoutMs": 180000,
+    "seed": 1
+  },
+  "systems": {
+    "mem0-oss": {
+      "package": "mem0ai@3.3.1",
+      "llm": "gpt-4o-mini",
+      "llmOptions": ["gpt-4o-mini", "claude-haiku-5-5"],
+      "embedder": "text-embedding-3-small",
+      "embedDims": 1536,
+      "vectorStore": "memory (in process)",
+      "historyStore": "sqlite :memory:",
+      "topKPerSpeaker": 10,
+      "messagesPerAdd": 2,
+      "tries": 3,
+      "metadata": "{ timestamp: <session date line> } on every add",
+      "customInstructions": "Mem0 evaluation/src/memzero/add.py custom_instructions at aae5989",
+      "telemetry": false
+    },
+    "mem0-platform": {
+      "base": "https://api.mem0.ai",
+      "api": "v3 (POST /v3/memories/add/, GET /v1/event/{id}/, POST /v3/memories/search/, DELETE /v2/entities/user/{id}/)",
+      "topKPerSpeaker": 10,
+      "messagesPerAdd": 2,
+      "tries": 3,
+      "waitUntilSearchable": true,
+      "metadata": "{ timestamp: <session date line> } on every add",
+      "customInstructions": "sent on every add as v3's custom_instructions (the eval set them on its project)",
+      "extractionModel": "chosen in Mem0's dashboard, not by any API call: the site's run used GPT-6 Luna on the owner's own OpenAI key (BYOK)",
+      "plan": "free plan with your own LLM key (50,000 adds and 10,000 retrievals a month at the time); a full run is 6,022 adds and 3,080 searches"
+    },
+    "coere-forge": {
+      "base": "https://www.coere.ai/api/dev/v1",
+      "api": "public developer API: POST /memories?wait=true with Idempotency-Key, GET /jobs/{id}, POST /context, DELETE /users/{id}",
+      "addBodyMaxBytes": 64512,
+      "maxMessagesPerAdd": 100,
+      "queryMaxChars": 2000,
+      "contextMaxChars": "API default",
+      "contextTries": 3
+    }
+  }
+}

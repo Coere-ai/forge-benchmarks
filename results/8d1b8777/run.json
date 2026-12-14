@@ -1,0 +1,90 @@
+{
+  "id": "8d1b8777-5d58-4560-bd74-034b9ddf665e",
+  "short": "8d1b8777",
+  "system": "mem0-platform",
+  "label": "Mem0 v3 Platform, GPT-6 Luna build (BYOK), free plan",
+  "status": "done",
+  "startedAt": "2026-12-11T04:21:36.478Z",
+  "finishedAt": "2026-12-11T05:54:51.912Z",
+  "dataset": {
+    "name": "LoCoMo locomo10.json",
+    "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "categories": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "questions": 1540,
+    "conversations": 10,
+    "seed": 1
+  },
+  "answerModel": "gpt-4o-mini",
+  "judgeModel": "gpt-4o-mini",
+  "prompts": "Mem0 evaluation code at mem0ai/mem0@aae5989: ANSWER_PROMPT (answer), ACCURACY_PROMPT (judge, JSON mode)",
+  "temperature": 0,
+  "mode": "memory",
+  "location": "one location: every system was called from the same harness host",
+  "concurrency": 3,
+  "questionWidth": 4,
+  "passes": 3,
+  "versions": {
+    "api": "api.mem0.ai v3",
+    "extractionModel": "GPT-6 Luna, chosen in Mem0's dashboard on the owner's own OpenAI key (BYOK); recorded only, no API call names it",
+    "project": {
+      "enableGraph": false,
+      "memoryDepth": "1",
+      "version": "v1",
+      "multilingual": false,
+      "customInstructions": false
+    },
+    "plan": "free plan with own LLM key"
+  },
+  "answerJudgeUsage": {
+    "calls": 3080,
+    "micros": 452200,
+    "inputTokens": 2937447,
+    "cachedTokens": 7680,
+    "outputTokens": 18276
+  },
+  "build": {
+    "platform": {
+      "adds": 6022,
+      "addRequests": 6188,
+      "addMessages": 11764,
+      "addsFailed": 2,
+      "eventsFailed": 168,
+      "polls": 22254,
+      "searches": 3080,
+      "searchesFailed": 0,
+      "searchResults": 30800,
+      "throttled": {
+        "add": 0,
+        "poll": 0,
+        "search": 0,
+        "other": 0
+      },
+      "throttleWaitMs": 0,
+      "serverErrors": 0,
+      "deletes": 22,
+      "statsBefore": {
+        "adds": 0,
+        "retrievals": 0,
+        "apiRetrievals": 0,
+        "memories": 0,
+        "retrievalLimitReportedByApi": 1000
+      },
+      "statsAfter": {
+        "adds": 6188,
+        "retrievals": 3020,
+        "apiRetrievals": 3017,
+        "memories": 230
+      }
+    },
+    "timings": "platform-timings.json.gz: addRequestMs (each accepted add request's round trip), searchableMs (request until its event SUCCEEDED), eventLatencyMs (Mem0's own event latency)",
+    "engineNote": "Mem0's extraction ran on the owner's OpenAI key; its token usage is not visible to the harness and was read from the OpenAI usage page for that key (see external-inputs.json).",
+    "sessionsAdded": 544,
+    "addsFailed": 2
+  },
+  "harness": "Coere's benchmark harness (the runner in src/ is its port); see README for how each system was called"
+}

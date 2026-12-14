@@ -1,0 +1,41 @@
+{
+  "id": "8d1b8777-5d58-4560-bd74-034b9ddf665e",
+  "system": "mem0-platform",
+  "questions": 1540,
+  "correct": 918,
+  "accuracy": 59.61038961038961,
+  "categories": {
+    "multi-hop": {
+      "n": 282,
+      "correct": 176,
+      "accuracy": 62.411
+    },
+    "open-domain": {
+      "n": 96,
+      "correct": 44,
+      "accuracy": 45.833
+    },
+    "single-hop": {
+      "n": 841,
+      "correct": 652,
+      "accuracy": 77.527
+    },
+    "temporal": {
+      "n": 321,
+      "correct": 46,
+      "accuracy": 14.33
+    }
+  },
+  "p50Ms": 277,
+  "p95Ms": 462,
+  "contextTokens": 955,
+  "memoriesPerQuestion": 20,
+  "f1": 0.3971462359090901,
+  "bleu1": 0.3124935077629869,
+  "answerJudgeMicros": 452200,
+  "startedAt": "2026-12-11T04:21:36.478Z",
+  "finishedAt": "2026-12-11T05:54:51.912Z",
+  "fullRunSeconds": 5595,
+  "concurrency": 3,
+  "buildTimeSeconds": 14067
+}

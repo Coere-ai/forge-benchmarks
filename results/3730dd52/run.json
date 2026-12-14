@@ -1,0 +1,57 @@
+{
+  "id": "3730dd52-73a7-40a8-bf1f-c1aee8fbcb21",
+  "short": "3730dd52",
+  "system": "mem0-oss",
+  "label": "Mem0 open source (mem0ai 3.3.1), gpt-4o-mini build",
+  "status": "done",
+  "startedAt": "2026-12-10T01:56:15.672Z",
+  "finishedAt": "2026-12-10T06:06:38.460Z",
+  "dataset": {
+    "name": "LoCoMo locomo10.json",
+    "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "categories": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "questions": 1540,
+    "conversations": 10,
+    "seed": 1
+  },
+  "answerModel": "gpt-4o-mini",
+  "judgeModel": "gpt-4o-mini",
+  "prompts": "Mem0 evaluation code at mem0ai/mem0@aae5989: ANSWER_PROMPT (answer), ACCURACY_PROMPT (judge, JSON mode)",
+  "temperature": 0,
+  "mode": "memory",
+  "location": "one location: every system was called from the same harness host",
+  "concurrency": 3,
+  "questionWidth": 4,
+  "passes": 3,
+  "versions": {
+    "mem0ai": "3.3.1",
+    "mem0Llm": "gpt-4o-mini",
+    "embedder": "text-embedding-3-small"
+  },
+  "answerJudgeUsage": {
+    "calls": 3080,
+    "micros": 500155,
+    "inputTokens": 3255496,
+    "cachedTokens": 10496,
+    "outputTokens": 18283
+  },
+  "build": {
+    "engineOpenai": {
+      "calls": 64639,
+      "micros": 12675723,
+      "inputTokens": 27661509,
+      "cachedTokens": 104553856,
+      "outputTokens": 1645006
+    },
+    "engineNote": "Mem0's own OpenAI calls (extraction and embeddings, adds and searches), metered call by call. The harness host was redeployed by unrelated work several times during this run; each restart dropped the in-process memories of the conversations being added, which were added again, so this bill overstates a clean run (estimate about $6).",
+    "sessionsAdded": 544,
+    "addsFailed": 0,
+    "restarts": "several (not counted by this run's version of the harness)"
+  },
+  "harness": "Coere's benchmark harness (the runner in src/ is its port); see README for how each system was called"
+}

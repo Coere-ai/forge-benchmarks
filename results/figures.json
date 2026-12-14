@@ -1,0 +1,67 @@
+{
+  "forgeBestScore": 70,
+  "forgeBestRun": "af0143c9",
+  "forgeRunScores": [
+    {
+      "run": "af0143c9",
+      "score": 70
+    },
+    {
+      "run": "7b92e8aa",
+      "score": 69.28571428571429
+    }
+  ],
+  "mem0OssScore": 63.18181818181818,
+  "mem0OssHaikuScore": 61.94805194805195,
+  "mem0PlatformScore": 59.61038961038961,
+  "forgeContextTokens": 1985,
+  "memoriesPerQuestion": {
+    "forge": 75.44610389610389,
+    "mem0": 20
+  },
+  "forgeP50MsMean": 197.5,
+  "mem0OssP50Seconds": 3.5,
+  "mem0OssHaikuP50Seconds": 1.2,
+  "contextSpeedup": 17,
+  "contextSpeedupLow": 6,
+  "sessionsAdded": 544,
+  "mem0OssCleanAdds": 6022,
+  "forgeBuildUsd": 0.38603,
+  "mem0HaikuCleanUsd": 8.883895374008066,
+  "mem0HaikuRepeats": 1665,
+  "buildSavingGpt": 15,
+  "buildSavingHaiku": 23,
+  "buildSaving": 23,
+  "mem0PlatformBuildUsd": 11.8385,
+  "buildSavingPlatform": 30,
+  "buildSavingMax": 30,
+  "perSaveSaving": 5,
+  "accuracyGainPct": 10,
+  "accuracyGainPlatformPct": 17,
+  "buildTimeForgeSeconds": 1467,
+  "buildTimePlatformSeconds": 14067,
+  "buildTimeSpeedup": 10,
+  "perThousandSessions": {
+    "forge": 0.7096139705882353,
+    "mem0Oss": 11.029411764705882,
+    "mem0OssMetered": 23.30096139705882,
+    "mem0OssHaiku": 16.33069002575012,
+    "mem0OssHaikuMetered": 20.84590073529412
+  },
+  "perThousandAdds": {
+    "forge": 0.7096139705882353,
+    "mem0Oss": 0.9963467286615743
+  },
+  "mem0SearchUsdPerThousand": 0.0003348961038961039,
+  "platformAdds": {
+    "adds": 6022,
+    "requests": 6188,
+    "eventsFailed": 168,
+    "addsFailed": 2,
+    "searchableP50Ms": 3696
+  },
+  "runConcurrency": {
+    "forge": 4,
+    "mem0": 3
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$comment": "Figures the site uses that are not in the per-question rows or run metadata. Each is an input to scripts/recompute.ts, with where it came from. Nothing here is a result of these runs' rows.",
+  "mem0OssCleanBuildEstimateUsd": {
+    "value": 6,
+    "source": "Coere's estimate of a clean (no restart) build for run 3730dd52, from its smoke run on conversation conv-26 ($0.38 of Mem0's own OpenAI calls for 152 questions' conversation), scaled by turn count to all ten conversations. The metered bill, $12.68, is always shown beside it."
+  },
+  "mem0PlatformBuildTokens": {
+    "value": { "cacheWrite": 76270000, "cached": 78150000, "uncached": 50000, "output": 6850000 },
+    "source": "The OpenAI usage page of the key used only by Mem0 v3 Platform's extraction (BYOK) on 11 December 2026, in tokens, rounded as the page shows them. Mem0's subscription is not included (free plan)."
+  },
+  "gpt6LunaUsdPerMillion": {
+    "value": { "input": 0.1, "cached": 0.01, "output": 0.5 },
+    "source": "OpenAI's list prices for GPT-6 Luna, December 2026. Cache writes are priced at the input rate."
+  },
+  "embedUsdPerMillion": { "value": 0.02, "source": "OpenAI's list price for text-embedding-3-small, December 2026." },
+  "mem0OssSearch": {
+    "value": { "searches": 3080, "openaiCalls": 6154, "embedTokens": 51574 },
+    "source": "mem0ai 3.3.1's Memory.search embeds the question, then the names it finds in it in a second request. Counted by running its own code over LoCoMo's 1,540 questions (both speakers each): 6,154 OpenAI calls and 51,574 tokens (cl100k). Not from the run rows."
+  },
+  "mem0DocsAddCost": {
+    "value": { "lowUsdPerThousand": 3.55, "highUsdPerThousand": 5.34 },
+    "source": "https://docs.mem0.ai/platform/pricing, checked 2026-12-11: Mem0's recommended models 'cost about $3.55 to $5.34 per 1,000 adds', billed by the model provider."
+  }
+}
