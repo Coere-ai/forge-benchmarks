@@ -6,10 +6,15 @@ import type { ContextBlock, Engine, Message, Session } from "../types.ts";
  * (COERE_API_KEY), exactly as any app calls it:
  *
  * - each session is one add, POST /memories?wait=true with an
- *   Idempotency-Key (a retry is charged once), body `{ user_id, messages }`,
- *   each turn `"<speaker>: <text>"` with that speaker's turns as role user
- *   (a shared photo's caption appended as `[shares <caption>]`); a session
- *   over the add body's size would be split, none in LoCoMo is;
+ *   Idempotency-Key (a retry is charged once), body
+ *   `{ user_id, messages, timestamp }`, each turn `"<speaker>: <text>"` with
+ *   that speaker's turns as role user (a shared photo's caption appended as
+ *   `[shares <caption>]`); a session over the add body's size would be
+ *   split, none in LoCoMo is;
+ * - `timestamp` is the session's own date (LoCoMo's date line read as UTC),
+ *   ISO 8601 to the millisecond, so the add is dated when the chat happened
+ *   and "yesterday" in it means the day before: the same date the site's
+ *   runs gave the add through the harness's clock;
  * - an add still running when `wait` gives up (202) is followed on
  *   GET /jobs/{id} until done or failed;
  * - each question's memories are POST /context `{ user_id, query }` for
@@ -54,7 +59,12 @@ export function addPieces(messages: readonly Message[], maxBytes = ADD_BODY_BYTE
   return out;
 }
 
-export function coereForgeEngine(opts: { base?: string } = {}): Engine {
+/** One add's body: the session's piece, dated by the session (`at`, ms since 1970, UTC). */
+export function addBody(userId: string, messages: readonly Message[], at: number): { user_id: string; messages: readonly Message[]; timestamp: string } {
+  return { user_id: userId, messages, timestamp: new Date(at).toISOString() };
+}
+
+export function coereForgeEngine(opts: { base?: string; fetch?: typeof fetch } = {}): Engine {
   const key = process.env.COERE_API_KEY;
   if (!key) throw new Error("COERE_API_KEY is not set");
   const base = opts.base ?? process.env.COERE_API_BASE ?? FORGE_BASE;
@@ -63,7 +73,7 @@ export function coereForgeEngine(opts: { base?: string } = {}): Engine {
 
   const req = async (method: string, path: string, body?: unknown, extra: Record<string, string> = {}) => {
     const started = performance.now();
-    const res = await fetch(`${base}${path}`, {
+    const res = await (opts.fetch ?? fetch)(`${base}${path}`, {
       method,
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json", ...extra },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -99,7 +109,7 @@ export function coereForgeEngine(opts: { base?: string } = {}): Engine {
       for (const [i, messages] of pieces.entries()) {
         let ok = false;
         for (let attempt = 0; attempt < 6 && !ok; attempt++) {
-          const r = await req("POST", "/memories?wait=true", { user_id: userId, messages }, { "idempotency-key": `${idempotency}.${i}` });
+          const r = await req("POST", "/memories?wait=true", addBody(userId, messages, session.at), { "idempotency-key": `${idempotency}.${i}` });
           u.addRequests += 1;
           if (r.status === 200 && r.json?.status === "done") {
             u.addRequestMs.push(Math.round(r.ms));
