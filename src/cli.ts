@@ -64,12 +64,6 @@ const tag = runId.slice(0, 8);
 const engine: Engine =
   system === "coere-forge" ? coereForgeEngine() : system === "mem0-oss" ? mem0OssEngine({ llm: mem0Llm }) : mem0PlatformEngine({ runTag: tag });
 
-if (system === "coere-forge") {
-  console.warn(
-    "Note: Coere Forge's public add call does not take a date yet, so this run dates saves by the run day, and temporal questions will score differently from the site's runs (README, Known differences: Dates).",
-  );
-}
-
 const { json, sha256 } = await loadLocomoFile(cfg.dataset);
 const data = readLocomo(json, sha256, cfg.dataset.categories);
 let questions = data.questions;
