@@ -66,7 +66,7 @@ const engine: Engine =
 
 if (system === "coere-forge") {
   console.warn(
-    "Note: Coere Forge's public API dates each memory by when it is added. The site's runs dated each add with its LoCoMo session's own date (README, Known differences), so temporal questions will score differently here.",
+    "Note: Coere Forge's public add call does not take a date yet, so this run dates saves by the run day, and temporal questions will score differently from the site's runs (README, Known differences: Dates).",
   );
 }
 
