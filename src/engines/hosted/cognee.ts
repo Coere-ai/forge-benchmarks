@@ -8,6 +8,7 @@ import { COGNEE_RATES, tokensOf } from "./rates.ts";
  * Cognee Cloud as a benchmark engine, checked 2026-12-22:
  *
  * - REST API v1 on the workspace's own address, `https://<tenant>.aws.cognee.ai`
+ *   or `.gcp.cognee.ai`
  *   (COGNEE_BASE_URL, shown on its API Keys page; docs.cognee.ai/api-reference/introduction),
  *   `X-Api-Key: <COGNEE_API_KEY>`. The spec is docs.cognee.ai/cognee_openapi_spec.json.
  * - The run follows Cognee's own LoCoMo runner
@@ -20,7 +21,8 @@ import { COGNEE_RATES, tokensOf } from "./rates.ts";
  *   `remember`; here each session is one, in order, as an app's sessions
  *   come. `onlyContext` returns what Cognee's own model would have read
  *   rather than its answer, so every engine answers with the same model and
- *   prompt; their answer prompt and judge are not used.
+ *   prompt; their answer prompt and judge are not used. It comes wrapped in
+ *   instructions to that model, which are taken off for the same reason.
  *
  * `run_in_background: false` makes `remember` answer once the graph is
  * built, so its round trip is the time to searchable. If the connection
@@ -39,11 +41,17 @@ const REMEMBER_TIMEOUT_MS = 280_000;
 const STARTED_MS = 30_000;
 const RETRIEVAL = { chunks_top_k: 20, entities_top_k: 20, facts_top_k: 20, max_edges_per_entity: 10 } as const;
 
+/** What Cognee found, without the instructions to its own model it comes wrapped in: every engine here answers under the same ones. */
+export function cogneeFound(text: string): string {
+  const open = /^The question is: `[\s\S]*?`\s*\nAnswer using this sectioned context\.[^\n]*\n\s*Context:\s*\n`/.exec(text);
+  return open ? text.slice(open[0].length).replace(/`\s*$/, "") : text;
+}
+
 export function cogneeEngine(d: HostedDeps & { base: string }): BenchEngine {
   const c = hostedClient({ ...d, provider: "cognee", base: `${d.base}/api/v1`, auth: { "x-api-key": d.apiKey }, unit: "usd", addUnit: "session" });
 
   const datasets = async (soft: boolean): Promise<{ id: string; name: string }[]> => {
-    const r = await c.call("GET", "/datasets", "other", { soft, ...(soft ? { tries: 4 } : {}) });
+    const r = await c.call("GET", "/datasets/", "other", { soft, ...(soft ? { tries: 4 } : {}) });
     // A list that did not read is not an empty one: the clean up counts what it could not see as not deleted.
     if (!ok(r)) throw new Error(`Cognee's datasets did not read (HTTP ${r.status}).`);
     return (r.list ?? []).map((x) => ({ id: str(obj(x).id) ?? "", name: str(obj(x).name) ?? "" })).filter((x) => x.id && x.name.startsWith(runPrefix(d.runTag)));
@@ -67,7 +75,7 @@ export function cogneeEngine(d: HostedDeps & { base: string }): BenchEngine {
 
   return hostedEngine("cognee", c, (u) => memoryName(d.runTag, u), {
     async check() {
-      const r = await c.call("GET", "/datasets", "other");
+      const r = await c.call("GET", "/datasets/", "other");
       if (!ok(r)) throw new Error(`Cognee did not answer (HTTP ${r.status}). Check COGNEE_BASE_URL.`);
     },
 
@@ -114,7 +122,7 @@ export function cogneeEngine(d: HostedDeps & { base: string }): BenchEngine {
       const r = await c.call("POST", "/recall", "search", { body: { query, searchType: "HYBRID_COMPLETION", datasets: [user], scope: "graph", onlyContext: true, retrieverSpecificConfig: RETRIEVAL } });
       if (!ok(r)) return null;
       const entries = (r.list ?? []).map(obj);
-      const texts = entries.filter((e) => e.source !== "system").map((e) => str(e.text)).filter((x): x is string => !!x);
+      const texts = entries.filter((e) => e.source !== "system").map((e) => str(e.text)).filter((x): x is string => !!x).map(cogneeFound);
       const marker = entries.find((e) => e.source === "system");
       if (!texts.length && marker) c.usage.lastError = c.scrub(str(marker.text) ?? "Cognee's memory was still being built");
       // Counted at the published token price, though Cognee does not say whether a recall for the context alone is charged.

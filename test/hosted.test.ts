@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 
 import { readLocomo } from "../src/dataset.ts";
 import { scrubKey, windowsOf, type HostedDeps, type HostedFetch } from "../src/engines/hosted/client.ts";
-import { cogneeEngine } from "../src/engines/hosted/cognee.ts";
+import { cogneeEngine, cogneeFound } from "../src/engines/hosted/cognee.ts";
 import { cogneeBase } from "../src/engines/hosted/cognee-base.ts";
 import { honchoLines, peerId } from "../src/engines/hosted/honcho.ts";
 import { hydraDatabase } from "../src/engines/hosted/hydradb.ts";
@@ -314,6 +314,11 @@ describe("what each maker is sent", () => {
     assert.deepEqual(await engine.add(USER, session, "s0"), { adds: 1, failed: 0 });
     assert.equal(remembers, 1);
     assert.equal(looks, 5, "completed three times running");
+  });
+
+  it("Cognee: what it found, without the instructions it comes wrapped in", () => {
+    assert.equal(cogneeFound("The question is: `What is `x`?`\nAnswer using this sectioned context. Keep the answer brief.\nContext:\n`## Relevant passages\nAna: `hi` there`"), "## Relevant passages\nAna: `hi` there");
+    assert.equal(cogneeFound("## Relevant passages\nplain"), "## Relevant passages\nplain");
   });
 
   it("Cognee: only sends the key to an https address on cognee.ai", () => {

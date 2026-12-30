@@ -162,13 +162,14 @@ export const MAKERS: Record<HostedEngineId, Maker> = {
     make: () =>
       fake(
         (s, w) => {
-          if (s.path === "/api/v1/datasets") return yes([...w.names].map((name) => ({ id: `d:${name}`, name })));
+          if (s.path === "/api/v1/datasets") return { status: 307, body: {} };
+          if (s.path === "/api/v1/datasets/") return yes([...w.names].map((name) => ({ id: `d:${name}`, name })));
           if (s.path === "/api/v1/remember") {
             w.names.add(String(s.form!.get("datasetName")));
             return w.failed() ? { status: 409, body: { detail: "The remember run failed" } } : yes({ status: "completed", items_processed: 1 });
           }
           if (s.path === "/api/v1/forget") return w.names.delete(String(s.body.datasetId).slice(2)) ? yes({ status: "success" }) : { status: 404, body: {} };
-          return yes([{ source: "graph", kind: "x", search_type: "HYBRID_COMPLETION", text: "Question: q\nContext:\nCaroline went to a support group." }]);
+          return yes([{ source: "graph", kind: "x", search_type: "HYBRID_COMPLETION", text: "The question is: `q`\nAnswer using this sectioned context. Keep the answer brief.\nContext:\n`Caroline went to a support group.`" }]);
         },
         (s) => (s.path.endsWith("/remember") ? "add" : s.path.endsWith("/recall") ? "search" : "other"),
       ),
