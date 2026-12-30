@@ -95,6 +95,15 @@ for (const id of HOSTED_ENGINE_IDS) {
       assert.equal(usage.searchesFailed, 0);
     });
 
+    it("waits out a pace limit that names the plan instead of ending the run", async () => {
+      const { f, engine, usage } = await started(id);
+      await engine.add(USER, session, "conv-26.a.s0");
+      f.next("search", 1, { status: 429, body: { error: "Rate limit exceeded: your Free plan allows 60 requests per minute across your organization. Try again in 20 seconds, or upgrade to Pro for 300 requests per minute" } });
+      assert.ok((await engine.context(USER, "q?")).memories > 0);
+      assert.equal(usage.quotaStop, undefined);
+      assert.equal(usage.throttleWaitMs, 20_000);
+    });
+
     it("retries a 5xx, and counts a search that never answers as failed", async () => {
       const { f, engine, usage } = await started(id);
       f.next("add", 1, { status: 500, body: { error: "oops" } });

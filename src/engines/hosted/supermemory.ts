@@ -34,6 +34,8 @@ import type { BenchSession } from "./types.ts";
 export const SUPERMEMORY_BASE = "https://api.supermemory.ai";
 const LIMIT = 30;
 const REPOSTS = 3;
+/** The Free plan allows 60 requests a minute, looks and searches alike (its own 429, 2026-12-30; Pro 300). */
+const FREE_PER_MINUTE = 56;
 
 /** Adapted from memorybench's SUPPORTING_CONTEXT (MIT), at most 1,500 characters. */
 const supporting = (a: string, b: string) =>
@@ -64,6 +66,7 @@ export function supermemoryEngine(d: HostedDeps): BenchEngine {
       const r = await c.call("GET", "/v3/auth/billing", "other", { soft: true, tries: 2 });
       if (!ok(r)) return {};
       const credit = Number(obj(r.json?.credits).balance);
+      if (r.json?.plan === "free") c.pace(FREE_PER_MINUTE);
       return { ...(str(r.json?.plan) ? { plan: str(r.json?.plan)! } : {}), ...(Number.isFinite(credit) ? { creditUsd: credit } : {}) };
     },
     left: (a) => (typeof a.creditUsd === "number" ? a.creditUsd * 1e6 : null),

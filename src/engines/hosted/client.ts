@@ -95,6 +95,14 @@ export function reasonOf(json: Record<string, unknown> | null): string | null {
   return str(json.detail) ?? str(json.message) ?? str(e) ?? str(obj(e).message) ?? str(obj(json.detail).message) ?? str(json.details);
 }
 
+/** A 429 that is over in seconds or minutes: a pace to keep, even when it names the plan and a dearer one. */
+const PACE_TEXT = /per (?:second|minute)|try again in \d+ (?:second|minute)/i;
+/** The wait such an answer asks for in words, in seconds. */
+function askedWait(text: string): number {
+  const m = /try again in (\d+) (second|minute)/i.exec(text);
+  return m ? Number(m[1]) * (m[2]!.toLowerCase() === "minute" ? 60 : 1) : 0;
+}
+
 /** The words of a refusal for credit, which Mem0's own reader (quotaRefusal) does not list. */
 const CREDIT_TEXT = /\bcredits?\b|insufficient (?:funds|balance)|payment required/i;
 
@@ -131,6 +139,8 @@ export interface HostedClient {
   track(u: PlatformUsage): void;
   /** The run's ceilings, once its size is known. */
   hold(cap: number, load: RunLoad): void;
+  /** Spaces every request to at most this many a minute, for a plan that allows no more. The wait comes before a request is timed. */
+  pace(perMinute: number): void;
   call(method: string, path: string, kind: Kind, o?: { body?: unknown; form?: FormData; headers?: Record<string, string>; soft?: boolean; timeoutMs?: number; tries?: number }): Promise<Reply>;
   /** Takes `n` of the maker's unit before a call that uses it; throws the run's stop when it would pass the ceiling. */
   spend(n: number): void;
@@ -151,6 +161,8 @@ export function hostedClient(d: HostedDeps & { provider: HostedEngineId; base: s
   let u!: PlatformUsage;
   let h!: HostedUsage;
   let failsInRow = 0;
+  let gapMs = 0;
+  let nextAt = 0;
 
   const stop = (why: string): never => {
     u.quotaStop ??= why;
@@ -178,6 +190,10 @@ export function hostedClient(d: HostedDeps & { provider: HostedEngineId; base: s
     hold(cap, load) {
       h.cap = d.cap ?? cap;
       h.requestCap = Math.max(h.requestCap, h.requests + requestCap(d.provider, load));
+    },
+
+    pace(perMinute) {
+      gapMs = 60_000 / perMinute;
     },
 
     spend(n) {
@@ -210,6 +226,11 @@ export function hostedClient(d: HostedDeps & { provider: HostedEngineId; base: s
       for (let attempt = 0; attempt < (o.tries ?? REQUEST_TRIES); attempt++) {
         if (!o.soft && h.requestCap > 0 && h.requests >= h.requestCap) stop(`the run's own ceiling of ${h.requestCap.toLocaleString("en-US")} requests to ${name}`);
         h.requests += 1;
+        if (gapMs > 0) {
+          const at = Math.max(now(), nextAt);
+          nextAt = at + gapMs;
+          if (at > now()) await sleep(at - now());
+        }
         const sentAt = now();
         let status = 0;
         let text = "";
@@ -234,7 +255,8 @@ export function hostedClient(d: HostedDeps & { provider: HostedEngineId; base: s
         const code = d.codeOf?.(json ?? {}, status) ?? null;
         if (code) status = code === "auth" ? 401 : code === "quota" ? 402 : 429;
         last = { status, json, list: Array.isArray(parsed) ? parsed : null, ms, sentAt };
-        const quota = quotaRefusal(status, text) ?? (status === 403 && CREDIT_TEXT.test(text) ? `HTTP 403: ${reasonOf(json) ?? "no credit left"}` : null);
+        const paced = status === 429 && PACE_TEXT.test(text);
+        const quota = (paced ? null : quotaRefusal(status, text)) ?? (status === 403 && CREDIT_TEXT.test(text) ? `HTTP 403: ${reasonOf(json) ?? "no credit left"}` : null);
         if (quota && !o.soft) {
           // mem0-platform.ts's reader shortens to the body when it has no reason it knows; the maker's own words are kept.
           const why = reasonOf(json);
@@ -242,7 +264,7 @@ export function hostedClient(d: HostedDeps & { provider: HostedEngineId; base: s
         }
         if ((status === 401 || status === 403) && !o.soft) throw new Error(`${name} refused the key (HTTP ${status}). Check ${ENGINES[d.provider].keys[0]}.`);
         if (status === 429 || (status === 503 && retryAfter)) {
-          const secs = Number(retryAfter);
+          const secs = Number(retryAfter) || askedWait(text);
           const wait = Number.isFinite(secs) && secs > 0 ? Math.min(secs * 1000, 120_000) : Math.min(60_000, 1000 * 2 ** attempt);
           u.throttled[kind] += 1;
           u.throttleWaitMs += wait;
