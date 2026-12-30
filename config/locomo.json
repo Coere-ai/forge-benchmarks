@@ -26,8 +26,8 @@
     "verdict": "the reply's JSON label == CORRECT; with no JSON label, the one label word; both or neither counts as wrong"
   },
   "runner": {
-    "concurrency": { "coere-forge": 4, "mem0-oss": 3, "mem0-platform": 3 },
-    "concurrencyNote": "Conversations processed side by side. The site's Coere Forge runs used 4, every Mem0 run 3, so start-to-finish times are not compared; the build-time figure sums per-conversation times, which running more side by side does not shorten.",
+    "concurrency": { "coere-forge": 4, "mem0-oss": 3, "mem0-platform": 3, "supermemory": 4, "zep": 4, "letta": 2, "cognee": 4, "hindsight": 4, "hydradb": 4, "memos": 4, "everos": 4, "mem9": 4, "honcho": 4, "langmem": 3, "graphiti": 3 },
+    "concurrencyNote": "Conversations processed side by side. The site's Coere Forge runs used 4, every Mem0 run 3, so start-to-finish times are not compared; the build-time figure sums per-conversation times, which running more side by side does not shorten. The other systems have not been run for the site: theirs is the harness's own setting for each (Letta 2, since its free plan holds 3 agents).",
     "questionWidth": 4,
     "passes": 3,
     "retryPauseMs": 30000,
@@ -71,6 +71,23 @@
       "queryMaxChars": 2000,
       "contextMaxChars": "API default",
       "contextTries": 3
-    }
+    },
+    "langmem": {
+      "package": "langmem@0.0.30 (python/langmem_memory.py, versions in its .lock)",
+      "llm": "gpt-4o-mini",
+      "embedder": "text-embedding-3-small",
+      "store": "LangGraph InMemoryStore",
+      "topKPerSpeaker": 10,
+      "tries": 3
+    },
+    "graphiti": {
+      "package": "graphiti-core@1.0.1 (python/graphiti_memory.py, versions in its .lock)",
+      "llm": "its default (gpt-6-luna in 1.0.1)",
+      "embedder": "its default (text-embedding-3-small)",
+      "database": "FalkorDB, embedded (falkordblite)",
+      "topKPerConversation": 10,
+      "tries": 3
+    },
+    "hosted": "supermemory, zep, letta, cognee, hindsight, hydradb, memos, everos, mem9 and honcho: every setting, with the page it comes from, is at the top of src/engines/hosted/<name>.ts"
   }
 }

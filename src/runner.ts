@@ -17,8 +17,15 @@ import type { Dataset, Engine, Question, Row, Unit } from "./types.ts";
  *    is asked again in up to two more passes, 30 s apart, while the
  *    conversation's memories are still there;
  * 4. forget both end users.
+ * A system that keeps a two person chat in one memory (Engine.scope
+ * "conversation") gets each session once, in the first speaker's view, and
+ * one search a question; the answer prompt is the same, its list for the
+ * second speaker holding one line that says so (SHARED_LINE).
  * A run picked up again skips the rows it has.
  */
+
+/** What the second speaker's list says when one memory holds both: the prompt itself never changes. */
+export const SHARED_LINE = "(One memory holds both speakers: its memories are all in the first list.)";
 
 export interface RunSettings {
   answerModel: string;
@@ -76,7 +83,19 @@ export async function runLocomo(d: RunDeps): Promise<RunTotals> {
   const byId = new Map(d.data.units.map((u) => [u.id, u]));
   const userOf = (unit: string, persp: string) => `${s.userPrefix}${unit}:${persp}`;
 
-  if (d.engine.start) await d.engine.start({ searches: d.questions.filter((q) => !have.has(q.id)).length * 2 });
+  const shared = d.engine.scope === "conversation";
+  const viewsOf = (unit: Unit) => (shared ? unit.perspectives.slice(0, 1) : unit.perspectives);
+
+  if (d.engine.start) {
+    const left = d.questions.filter((q) => !have.has(q.id));
+    const open = [...new Set(left.map((q) => q.unit))].map((id) => byId.get(id)!);
+    await d.engine.start({
+      searches: left.length * (shared ? 1 : 2),
+      questions: left.length,
+      conversations: open.length,
+      sessions: open.flatMap((u) => u.perspectives[0]!.sessions.slice(d.engine.durable ? (d.ingested[userOf(u.id, "a")] ?? 0) : 0)),
+    });
+  }
 
   const ask = async (r: Parameters<AskClient["ask"]>[0]) => {
     try {
@@ -95,7 +114,7 @@ export async function runLocomo(d: RunDeps): Promise<RunTotals> {
 
   const ingest = async (unit: Unit) => {
     await Promise.all(
-      unit.perspectives.map(async (p) => {
+      viewsOf(unit).map(async (p) => {
         const user = userOf(unit.id, p.id);
         // An engine whose memories live in this process lost what an earlier process added.
         const from = d.engine.durable ? (d.ingested[user] ?? 0) : 0;
@@ -105,17 +124,21 @@ export async function runLocomo(d: RunDeps): Promise<RunTotals> {
           totals.sessionsAdded += 1;
           d.onIngested(user, i + 1);
         }
+        if (d.engine.ready) await d.engine.ready(user);
       }),
     );
   };
 
   const answerOne = async (unit: Unit, q: Question): Promise<Row | null> => {
-    const blocks = await Promise.all(unit.perspectives.map((p) => d.engine.context(userOf(unit.id, p.id), q.question)));
+    const blocks = await Promise.all(viewsOf(unit).map((p) => d.engine.context(userOf(unit.id, p.id), q.question)));
     const context = blocks
       .map((b) => b.text)
       .filter(Boolean)
       .join("\n\n");
-    const answer = await ask({ model: s.answerModel, system: mem0AnswerPrompt(unit.speakers, blocks.map((b) => b.lines), q.question), maxTokens: s.answerMaxTokens, temperature: s.temperature });
+    const memories = blocks.reduce((n, b) => n + b.memories, 0);
+    const ms = Math.max(...blocks.map((b) => b.ms));
+    const lists = shared ? [blocks[0]!.lines, memories > 0 ? [SHARED_LINE] : []] : blocks.map((b) => b.lines);
+    const answer = await ask({ model: s.answerModel, system: mem0AnswerPrompt(unit.speakers, lists, q.question), maxTokens: s.answerMaxTokens, temperature: s.temperature });
     if (!answer) return null;
     const said = answer.refused ? "" : answer.text.trim();
     const judged = await ask({ model: s.judgeModel, user: mem0JudgePrompt(q.question, q.answer, said), maxTokens: s.judgeMaxTokens, temperature: s.temperature, json: s.judgeJson });
@@ -129,9 +152,9 @@ export async function runLocomo(d: RunDeps): Promise<RunTotals> {
       judge_reply: reply.slice(0, 1000),
       f1: locomoScore(q.locomoCategory, said, q.answer),
       bleu1: bleu1(said, q.answer),
-      latency_ms: Math.round(Math.max(...blocks.map((b) => b.ms))),
+      latency_ms: d.engine.scope && ms <= 0 ? null : Math.round(ms),
       context_tokens: approxTokens(context),
-      memories: blocks.reduce((n, b) => n + b.memories, 0),
+      memories,
       answer_micros: answer.micros,
       judge_micros: judged.micros,
       saved_at_ms: Date.now(),
@@ -159,7 +182,7 @@ export async function runLocomo(d: RunDeps): Promise<RunTotals> {
         have.add(q.id);
       });
     }
-    for (const p of unit.perspectives) await d.engine.forget(userOf(unit.id, p.id)).catch(() => {});
+    for (const p of viewsOf(unit)) await d.engine.forget(userOf(unit.id, p.id)).catch(() => {});
     d.log("unit_done", { unit: unitId });
   });
   return totals;

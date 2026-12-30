@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { headline, loadResults, loadRun, runSummary, type External } from "../src/figures.ts";
+import { headline, loadResults, loadRun, runSummary, systemUse, type External } from "../src/figures.ts";
 
 /**
  * npm run recompute              every run in results/: writes each run's summary.json and results/figures.json
@@ -10,7 +10,8 @@ import { headline, loadResults, loadRun, runSummary, type External } from "../sr
 
 const dir = process.argv[2];
 if (dir) {
-  console.log(JSON.stringify(runSummary(loadRun(dir)), null, 2));
+  const run = loadRun(dir);
+  console.log(JSON.stringify({ ...runSummary(run), memorySystem: systemUse(run.meta as unknown as Record<string, unknown>) }, null, 2));
 } else {
   const runs = loadResults("results");
   for (const [short, r] of runs) writeFileSync(join("results", short, "summary.json"), `${JSON.stringify(runSummary(r), null, 2)}\n`);

@@ -2,6 +2,8 @@
 
 The raw results behind the LoCoMo numbers on [coere.ai](https://www.coere.ai/developer/docs/benchmarks), the scripts that recompute every one of those numbers from the raw rows, and a runner you can use to run the same test yourself on **Coere Forge**, **Mem0 open source** (npm `mem0ai` 3.3.1) and **Mem0 v3 Platform** (api.mem0.ai, v3), with your own keys.
 
+The same runner also takes twelve other memory systems: **Supermemory, Zep, Letta, Cognee, Hindsight, HydraDB, MemOS, EverOS, mem9, Honcho, LangMem** and **Graphiti**. There are no results for them here: see [Other memory systems](#other-memory-systems).
+
 Coere Forge is tested here as a black box: the runner only calls its public HTTP API, the same API any app uses. This repository contains no Coere Forge internals.
 
 ## Results
@@ -135,17 +137,106 @@ Approximate, from the site's runs at December 2026 list prices. Check current pr
 | Mem0 open source, Claude Haiku 5.5 build | about $9 of Anthropic, $0.02 of OpenAI embeddings | runs locally | about 1 h |
 | Mem0 v3 Platform, GPT-6 Luna build (BYOK) | about $11.84 of OpenAI on your key | 6,022 adds and 3,080 searches; fitted the free plan at the time | about 1.5 h |
 
+## Other memory systems
+
+The same 1,540 questions, answer and judge prompts, GPT-4o mini as answer model and judge, scoring, latency and build time figures as the runs above, on twelve more systems. Each is set up as its own maker sets it up: the maker's published LoCoMo code where there is some, its documentation where not. The header of each file in `src/engines/hosted/` and `python/` lists the pages followed and every place the run differs from them.
+
+**No results yet.** Coere has not run these systems with this runner. Every adapter is tested on a stand in for its API built from the maker's published reference, and LangMem and Graphiti are tested as the real libraries on a stand in for OpenAI. None has met the real service from this code, so start with `--conversations 1` and look at the answers before a whole run.
+
+### Run one
+
+Put the key in the environment and name the system:
+
+```sh
+export OPENAI_API_KEY=...            # every system: answers and judging
+export ZEP_API_KEY=...               # the system's own key, from the table below
+
+npm run locomo -- --system zep --conversations 1   # a smoke test on one conversation, 152 questions
+npm run locomo -- --system zep                     # all 1,540 questions
+npm run recompute -- runs/<run id>                 # score, per category, latency, build time, and what it used
+
+npm run locomo -- --resume runs/<run id>           # carry on after Ctrl+C
+npm run locomo -- --clean runs/<run id>            # or delete what it saved at the maker
+```
+
+| `--system` | Variables | Where the key is | Account and plan |
+|---|---|---|---|
+| `supermemory` | `SUPERMEMORY_API_KEY` | [console.supermemory.ai/keys](https://console.supermemory.ai/keys) | Free ($5 of credit a month) |
+| `zep` | `ZEP_API_KEY` | [app.getzep.com](https://app.getzep.com), in a project | Free (10,000 credits a month: one whole run) |
+| `letta` | `LETTA_API_KEY` | [chat.letta.com](https://chat.letta.com/preferences/api-keys) | Free (holds 3 agents; the run uses 2 at a time) |
+| `cognee` | `COGNEE_API_KEY`, `COGNEE_BASE_URL` | [platform.cognee.ai](https://platform.cognee.ai), API Keys, both on that page | Cognee Cloud ($10 of credit to start) |
+| `hindsight` | `HINDSIGHT_API_KEY` | [ui.hindsight.ai](https://ui.hindsight.ai), Organization, API Keys | Pay as you go ($5 of credit to start: **add $5** for a whole run) |
+| `hydradb` | `HYDRADB_API_KEY`, and `HYDRADB_DATABASE` only if your plan's one database exists already | [dashboard.hydradb.com](https://dashboard.hydradb.com) | Starter credit, or Ship at $25 a month if it runs out |
+| `memos` | `MEMOS_API_KEY` | [memos-dashboard.openmem.net](https://memos-dashboard.openmem.net/apikeys/) | Free (servers in China) |
+| `everos` | `EVEROS_API_KEY` | [everos.evermind.ai](https://everos.evermind.ai/api-keys) | Free, by EverMind's blog; check its pricing page |
+| `mem9` | `MEM9_API_KEY` | [mem9.ai](https://mem9.ai) | **Starter, $9 a month**: Free stops at 1,300 searches (a smoke test fits Free) |
+| `honcho` | `HONCHO_API_KEY` | [app.honcho.dev](https://app.honcho.dev/api-keys), a key that can create workspaces | New account ($5 of credit to start) |
+| `langmem` | none of its own | | Runs on your machine, needs [uv](https://docs.astral.sh/uv/) |
+| `graphiti` | none of its own | | Runs on your machine, needs uv |
+
+A key goes only in its maker's own auth header to the maker's own address, over HTTPS, and redirects are refused. It is never logged or written to a file, and is taken out of any error a maker sends back. LangMem's and Graphiti's processes never get your OpenAI key: their calls go through a small server on 127.0.0.1 that adds it and counts the tokens.
+
+Each conversation gets a new memory named with the run's tag, deleted once its questions are done, and the end of a run deletes anything left. Only Ctrl+C keeps them, so the run can carry on. A run stops itself at half again what it should need of the maker, and at the plan's own limit, with status `capped`.
+
+### Costs and time to expect
+
+For a whole run, by each maker's list prices, read on 22 and 30 December 2026. Check them again. Answers and judging come on top: about $0.45 to $1 of GPT-4o mini. **The times are guesses** (about 45 seconds a session): none has been measured.
+
+| `--system` | Cost of a whole run | Time |
+|---|---|---|
+| `supermemory` | about $1.12, inside the free credit | about 1 h |
+| `zep` | about 6,010 credits, inside the free 10,000 | about 1 h |
+| `letta` | $0 | about 25 min |
+| `cognee` | about $0.67, inside the starting credit | about 1 h |
+| `hindsight` | up to about $6.89 | about 1 h |
+| `hydradb` | about $0.15 | about 1 h |
+| `memos` | $0 (about 1,130 adds and 3,080 searches) | about 50 min |
+| `everos` | $0 if the free plan is as its blog says (1,540 searches) | about 1 h |
+| `mem9` | $9 for the month's plan | about 50 min |
+| `honcho` | about $0.42, inside the starting credit | about 1 h |
+| `langmem` | about $1 to $2 of OpenAI | about 1 h |
+| `graphiti` | roughly $7 to $15 of OpenAI (about 5 GPT-6 Luna calls for each of the 5,882 turns) | roughly 4 to 6 h |
+
+### Known differences
+
+Read these with the ones above before quoting a number.
+
+- **One memory or two.** Mem0's method keeps one memory for each speaker. Most of these makers' own LoCoMo code keeps one for the conversation, so their runs do too (all but MemOS and LangMem): each session is added once and each question searches once. The answer prompt is unchanged. Its first list holds the memories, and its second says `(One memory holds both speakers: its memories are all in the first list.)`.
+- **How much each returns is its own.** Each search asks for what its maker's LoCoMo code or its default asks for, so the memories and tokens a question reads differ. `recompute` prints both.
+- **Dates.** Each system gets every session's date the way it takes one: a date field (Supermemory, Zep, Letta, Hindsight, HydraDB, MemOS, EverOS, Honcho, Graphiti), or in the text where there is none (Cognee's document header, each message on mem9 and LangMem).
+- **Waiting.** A session is followed until its memories can be searched before the next is sent, and work a system does after that (Hindsight's consolidation, Honcho's queue and dream) is waited for before the questions. Those waits count in build time, never in latency.
+- **Latency.** Hosted systems' includes the internet trip from your machine. LangMem and Graphiti run on your machine, so theirs has none, but it includes their OpenAI embedding request. Waits for a rate limit are left out for all. They run at 4 conversations at once (Letta 2, LangMem and Graphiti 3).
+- **Supermemory** follows its memorybench LoCoMo settings, without their "reference date" on a search: the v5 API has no such field.
+- **Zep** follows its own LoCoMo code. A session goes as one batch, as its docs now ask for past chats, and photo captions are kept.
+- **Letta** is measured as its archival memory store and search, without its agent, which would decide itself what to keep and look up. This is not Letta's own LoCoMo score. Its docs give no size for a passage of chat: six turns is our choice.
+- **Cognee** follows its own LoCoMo settings, one session at a time, and only its context is asked for, not its own answer.
+- **Hindsight** recalls at the API's default of 4,096 tokens. Its own benchmark asks for 32,768, more than a whole LoCoMo conversation, so its published score is not like for like. A higher setting may score higher.
+- **HydraDB** publishes no LoCoMo code we found, so the run follows its docs' recommended query for memories.
+- **MemOS** follows its own evaluation code: a memory for each speaker, 20 facts a search. Its published scores use other answer models.
+- **EverOS** searches with `hybrid`, the API's default. EverMind's published score uses its slower `agentic` search.
+- **mem9** publishes no LoCoMo code. It takes facts from `user` messages only, so both speakers are sent as `user` with their names in the text.
+- **Honcho** gives the context for both speakers and the shared model answers. Honcho's own score has its chat agent answer.
+- **LangMem** names no default model, so GPT-4o mini builds its memories, as in Mem0's evaluation of LangMem and in the Mem0 open source run here. Everything else is its default, on LangGraph's in memory store.
+- **Graphiti** keeps every default, its own build model included (GPT-6 Luna in 1.0.1), with FalkorDB embedded as the database. One episode a turn, as its own evaluation adds a chat. Zep Cloud is a different product from the same company.
+- **Memories in process.** LangMem's and Graphiti's memories live in the run's own process: a resumed run adds its unfinished conversations again, and that cost is in its bill.
+
+Not included: Memobase (its hosted sign up is gone), MemMachine (hosted from about $79 a month, or run its servers yourself), Memori (saves only through its own wrapper around a model call), MemU (no published HTTP reference), Backboard (no plain memory search), and systems with no public API.
+
 ## Repository layout
 
 ```
 config/locomo.json          every setting of the runs
-src/                        the runner: dataset, Mem0's prompts, scoring, the three systems, the CLI
+src/                        the runner: dataset, Mem0's prompts, scoring, the systems, the CLI
   engines/coere-forge.ts    Coere Forge through its public API
   engines/mem0-oss.ts       mem0ai 3.3.1, set up as Mem0's LoCoMo eval
   engines/mem0-platform.ts  api.mem0.ai v3, the same call pattern
+  engines/hosted/           the ten other hosted systems, one file each
+  engines/python.ts         starts LangMem and Graphiti (python/) and talks to them
+  engines/openai-meter.ts   passes their OpenAI calls on and counts what they cost
   figures.ts                every published figure, from results/
+python/                     LangMem and Graphiti, with pinned versions
 scripts/                    recompute, join (adds LoCoMo's text locally), check:prompts
-test/                       the recomputation against the site's constants, and the method
+test/                       the recomputation against the site's constants, the method, and every system on a stand in for its API
 fixtures/site-figures.json  the site's constants, copied from its source
 results/<run>/run.json      settings, models, versions, start and end, usage
 results/<run>/items.jsonl.gz  one row per question
@@ -162,7 +253,7 @@ Each row of `items.jsonl.gz`: `question_id` (`conv-26:q003` is the 3rd entry of 
 - **LoCoMo's questions and gold answers.** LoCoMo is licensed CC BY-NC 4.0, so this repository does not redistribute it. Rows carry question ids; `npm run join` downloads the file from its pinned commit, checks its hash and adds the text locally.
 - **The retrieved context text.** Rows keep its size (`context_tokens`, `memories`), not its text, for every system alike.
 - **Coere Forge's internals.** How Coere Forge builds and ranks memory is not part of this benchmark and is not described here. It is measured only through its public API.
-- **Other runs the site mentions:** the LongMemEval_S run (`a54bd478`), the full-context baseline (`b2345fda`, 73.0) and published third-party scores. They are outside this LoCoMo comparison of the three systems. Two site constants come from `b2345fda` (the 23,386-token full conversation and the 73.0 ceiling); `npm test` does not cover them.
+- **Other runs the site mentions:** the LongMemEval_S run (`a54bd478`), the full-context baseline (`b2345fda`, 73.0) and published third-party scores. They are outside this LoCoMo comparison of the three systems above. Two site constants come from `b2345fda` (the 23,386-token full conversation and the 73.0 ceiling); `npm test` does not cover them.
 
 ## Recomputation status
 
@@ -181,6 +272,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 - Mem0's answer prompt, judge prompt and custom instructions (`src/prompts.ts`, `src/engines/mem0-oss.ts`) are from [mem0ai/mem0](https://github.com/mem0ai/mem0) at aae5989, Apache License 2.0; see [NOTICE](NOTICE).
 - The Porter stemmer used by LoCoMo's F1 (`src/porter.ts`) is a port of NLTK's (Apache License 2.0).
 - LoCoMo is © its authors, CC BY-NC 4.0; it is downloaded at run time, not included.
+- Other names belong to their owners, and none of them endorses this.
 - "Mem0" is a trademark of its owner. Mem0 v3 Platform and Mem0 open source were run by Coere, and this is not an evaluation by or endorsed by Mem0.
 
 ## Citation

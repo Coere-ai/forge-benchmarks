@@ -1,7 +1,7 @@
 /** Shapes shared by the runner, the engines and the recompute scripts. */
 
-export type SystemId = "coere-forge" | "mem0-oss" | "mem0-platform";
-export const SYSTEMS: readonly SystemId[] = ["coere-forge", "mem0-oss", "mem0-platform"];
+export const SYSTEMS = ["coere-forge", "mem0-oss", "mem0-platform", "supermemory", "zep", "letta", "cognee", "hindsight", "hydradb", "memos", "everos", "mem9", "honcho", "langmem", "graphiti"] as const;
+export type SystemId = (typeof SYSTEMS)[number];
 
 /** LoCoMo's categories by the dataset's own numbers (task_eval/evaluation.py). Category 5 (adversarial) is left out, as in the Mem0 paper. */
 export const LOCOMO_CATEGORIES = { 1: "multi-hop", 2: "temporal", 3: "open-domain", 4: "single-hop", 5: "adversarial" } as const;
@@ -24,7 +24,7 @@ export interface Session {
   mem0Messages: Message[];
 }
 
-/** One conversation: two end users, one per speaker. */
+/** One conversation: two end users, one per speaker (or one memory for both, Engine.scope). */
 export interface Unit {
   id: string;
   speakers: readonly [string, string];
@@ -60,10 +60,31 @@ export interface ContextBlock {
   ms: number;
 }
 
+/** What a run is about to do: the searches it will make, and what is left to add and ask. */
+export interface StartPlan {
+  searches: number;
+  questions?: number;
+  conversations?: number;
+  /** The sessions left to add, each once however many memories it goes into. */
+  sessions?: Session[];
+}
+
 export interface Engine {
   readonly name: string;
   /** Checked before anything is sent; throws when the run cannot go. */
-  start?(plan: { searches: number }): Promise<void>;
+  start?(plan: StartPlan): Promise<void>;
+  /**
+   * "conversation" when the system keeps a two person chat in one memory, as
+   * its maker's own LoCoMo code does: the runner then adds each session once
+   * and searches once a question. "speaker" or unset, each speaker has their
+   * own; set, a search that failed on every try has no latency, so it never
+   * counts as a fast one.
+   */
+  readonly scope?: "conversation" | "speaker";
+  /** Called once a memory has every session, before its questions: waits for work the system does after an add. */
+  ready?(userId: string): Promise<void>;
+  /** What a resumed run needs again (the maker's ids for what the run made), saved in state.json. */
+  state?(): unknown;
   add(userId: string, session: Session, idempotency: string): Promise<{ adds: number; failed: number }>;
   context(userId: string, query: string): Promise<ContextBlock>;
   forget(userId: string): Promise<void>;
@@ -87,7 +108,7 @@ export interface Row {
   /** LoCoMo's official token F1 and Mem0's BLEU-1 (recorded, not used by any headline number). */
   f1: number | null;
   bleu1: number | null;
-  /** The slower of the two speakers' context requests, ms (both are sent at once). */
+  /** The slower of the two speakers' context requests, ms (both are sent at once); the one request where one memory holds both. */
   latency_ms: number | null;
   /** About 4 characters a token, of the context the answer prompt received. */
   context_tokens: number;

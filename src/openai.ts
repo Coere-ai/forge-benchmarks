@@ -12,6 +12,8 @@ import OpenAI from "openai";
 /** USD per million tokens (OpenAI list prices, standard tier, checked December 2026). */
 export const PRICES: Readonly<Record<string, { input: number; cachedInput: number; output: number }>> = {
   "gpt-4o-mini": { input: 0.15, cachedInput: 0.075, output: 0.6 },
+  "gpt-6-luna": { input: 0.1, cachedInput: 0.01, output: 0.5 },
+  "text-embedding-3-small": { input: 0.02, cachedInput: 0.02, output: 0 },
 };
 
 export interface Ask {

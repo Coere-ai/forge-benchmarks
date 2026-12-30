@@ -29,3 +29,11 @@ which keep their own licenses.
 4. npm dependencies (mem0ai, openai, better-sqlite3, compromise and their
    dependencies) are installed by npm under their own licenses and are not
    part of this repository.
+
+5. Zep's LoCoMo entity types
+   File: src/engines/hosted/zep.ts
+   Source: https://github.com/getzep/zep, benchmarks/locomo
+   License: Apache License 2.0. Copyright Zep Software, Inc.
+
+6. Python dependencies (langmem, graphiti-core and theirs) are installed
+   by uv under their own licenses and are not part of this repository.

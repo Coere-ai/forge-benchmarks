@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 
 import { percentile } from "./score.ts";
-import type { Row } from "./types.ts";
+import type { Row, SystemId } from "./types.ts";
 
 /**
  * Every LoCoMo figure the site shows, recomputed from results/: the rows
@@ -17,7 +17,7 @@ export const LOCOMO_ORDER = ["conv-26", "conv-30", "conv-41", "conv-42", "conv-4
 export interface RunMeta {
   id: string;
   short: string;
-  system: "coere-forge" | "mem0-oss" | "mem0-platform";
+  system: SystemId;
   startedAt: string;
   finishedAt: string;
   concurrency: number;
@@ -124,6 +124,18 @@ export function buildTimeSeconds(r: LoadedRun): number {
     free.push(last.get(u)!);
   }
   return order.reduce((s, u) => s + (first.get(u)! - starts.get(u)!), 0) / 1000;
+}
+
+/** What a run of your own used of the memory system itself, from its run.json: the maker's units, or the library's own model calls. */
+export function systemUse(meta: Record<string, any>): Record<string, unknown> {
+  const u = meta.engineUsage ?? {};
+  const failed = { adds: u.adds, addsFailed: u.addsFailed, searches: u.searches, searchesFailed: u.searchesFailed };
+  if (u.hosted) {
+    const { unit, used, need, readyMs, notDeleted } = u.hosted;
+    return { ...failed, used: unit === "usd" ? `$${(used / 1e6).toFixed(2)} at list price, by our count` : `${Math.round(used)} ${unit}, by our count`, need, searchableMsP50: percentile(u.searchableMs ?? [], 50), readyMsP50: percentile(readyMs ?? [], 50), notDeleted, stopped: u.quotaStop };
+  }
+  if (u.build) return { ...failed, buildUsd: u.build.micros / 1e6, models: u.build.models, addMsP50: percentile(u.addMs ?? [], 50) };
+  return u;
 }
 
 export interface External {
