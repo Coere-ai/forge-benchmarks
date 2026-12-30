@@ -74,8 +74,8 @@ export function hostedUse(engine: HostedEngineId, l: RunLoad): number {
     case "letta":
       return l.windows;
     case "cognee":
-      // The context a recall returns is counted too, at about 4,000 tokens, though whether one that asks for the context alone is charged is not published.
-      return Math.ceil(textTokens(l) * COGNEE_RATES.ingestMultiple * COGNEE_RATES.perToken + l.questions * 4_000 * COGNEE_RATES.perToken);
+      // The context a recall returns is counted too, at the 9,000 tokens or so it was on 2026-12-30, though whether one that asks for the context alone is charged is not published.
+      return Math.ceil(textTokens(l) * COGNEE_RATES.ingestMultiple * COGNEE_RATES.perToken + l.questions * 9_000 * COGNEE_RATES.perToken);
     case "hindsight":
       return Math.ceil(textTokens(l) * HINDSIGHT_RATES.perRetainToken + l.questions * HINDSIGHT_RECALL_TOKENS * HINDSIGHT_RATES.perRecallToken);
     case "hydradb":

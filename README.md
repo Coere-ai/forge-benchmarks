@@ -187,7 +187,7 @@ For a whole run, by each maker's list prices, read on 22 and 30 December 2026. C
 | `supermemory` | about $1.12, inside the free credit | about 1 h |
 | `zep` | about 6,010 credits, inside the free 10,000 | about 1 h |
 | `letta` | $0 | about 25 min |
-| `cognee` | about $0.67, inside the starting credit | about 1 h |
+| `cognee` | about $1.44, inside the starting credit | about 1 h |
 | `hindsight` | up to about $6.89 | about 1 h |
 | `hydradb` | about $0.15 | about 1 h |
 | `memos` | $0 (about 1,130 adds and 3,080 searches) | about 50 min |
