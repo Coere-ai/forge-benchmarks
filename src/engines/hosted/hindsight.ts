@@ -1,7 +1,5 @@
-import { createHash } from "node:crypto";
-
 import type { BenchEngine } from "./types.ts";
-import { arr, dateLine, hostedClient, linesOf, memoryName, obj, ok, runPrefix, SETTLE_MS, speakersOf, str, type HostedDeps } from "./client.ts";
+import { fixedUuid, arr, dateLine, hostedClient, linesOf, memoryName, obj, ok, runPrefix, SETTLE_MS, speakersOf, str, type HostedDeps } from "./client.ts";
 import { follow, hostedEngine } from "./engine.ts";
 import { HINDSIGHT_RATES, HINDSIGHT_RECALL_TOKENS, tokensOf } from "./rates.ts";
 
@@ -39,12 +37,6 @@ const TRIES = 3;
 /** The longest a bank's consolidation is waited for before its questions go ahead anyway. */
 const READY_MS = 30 * 60_000;
 
-/** A fixed UUID for one retain of this run, so sending it again is the same operation. */
-function operationId(text: string): string {
-  const h = createHash("sha256").update(text).digest("hex");
-  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`;
-}
-
 export function hindsightEngine(d: HostedDeps): BenchEngine {
   const c = hostedClient({ ...d, provider: "hindsight", base: `${HINDSIGHT_BASE}/v1/default`, auth: { authorization: `Bearer ${d.apiKey}` }, unit: "usd", addUnit: "session" });
   const bank = (name: string) => `/banks/${encodeURIComponent(name)}`;
@@ -69,7 +61,7 @@ export function hindsightEngine(d: HostedDeps): BenchEngine {
       let why: string | null = null;
       for (let attempt = 0; attempt < TRIES; attempt++) {
         if (attempt > 0) await c.sleep(2000 * attempt);
-        const op = operationId(`${user}.${idempotency}.${attempt}`);
+        const op = fixedUuid(`${user}.${idempotency}.${attempt}`);
         c.spend(Math.ceil((tokensOf(Buffer.byteLength(content)) + tokensOf(Buffer.byteLength(context))) * HINDSIGHT_RATES.perRetainToken));
         const r = await c.call("POST", `${bank(user)}/memories`, "add", { body: { items: [{ content, context, timestamp, document_id: idempotency }], async: true, operation_id: op } });
         c.usage.addRequests += 1;

@@ -242,7 +242,9 @@ describe("what each maker is sent", () => {
     assert.equal(find("/search/nodes").url.searchParams.get("page_size"), "5");
     assert.deepEqual(edges.body, { query: "What did Caroline go to?", reranker: "cross_encoder" });
     const changing = f.sent.filter((s) => /\/(batches|items|process|graphs)$/.test(s.path));
-    assert.ok(changing.every((s) => s.headers["idempotency-key"]?.startsWith(TAG)));
+    const once = changing.map((s) => s.headers["idempotency-key"]);
+    assert.ok(once.every(Boolean));
+    assert.equal(new Set(once).size, once.length, "each call its own key");
   });
 
   it("Letta: six turn passages at the session's time, its own search tool, and a restart that repeats none", async () => {
@@ -272,6 +274,8 @@ describe("what each maker is sent", () => {
     assert.deepEqual(lettaLines([[{ content: "a" }], 1]), ["a"]);
     assert.deepEqual(lettaLines({ results: ["a", "b"] }), ["a", "b"]);
     assert.deepEqual(lettaLines("one\nmore\n\ntwo"), ["one\nmore", "two"]);
+    // As the real one answered on 2026-12-30: a list as Python prints it.
+    assert.deepEqual(lettaLines(`[{'id': 'p1', 'content': 'Date: 8 May\\n\\nAna: "hi", it\\'s me \\xe9', 'tags': [], 'x': None}, {'content': "Ben's cello", 'ok': True}]`), ['Date: 8 May\n\nAna: "hi", it\'s me é', "Ben's cello"]);
     assert.deepEqual(lettaLines(null), []);
   });
 

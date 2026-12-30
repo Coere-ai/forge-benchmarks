@@ -1,5 +1,5 @@
 import type { BenchEngine } from "./types.ts";
-import { arr, hostedClient, linesOf, memoryName, obj, ok, runPrefix, SETTLE_MS, str, type HostedDeps } from "./client.ts";
+import { arr, fixedUuid, hostedClient, linesOf, memoryName, obj, ok, runPrefix, SETTLE_MS, str, type HostedDeps } from "./client.ts";
 import { follow, hostedEngine } from "./engine.ts";
 import { zepCreditsOf, zepLine } from "./shape.ts";
 
@@ -74,8 +74,8 @@ const ENTITY_TYPES = [
 export function zepEngine(d: HostedDeps): BenchEngine {
   const c = hostedClient({ ...d, provider: "zep", base: ZEP_BASE, auth: { authorization: `Api-Key ${d.apiKey}` }, unit: "credits", addUnit: "session" });
   const id = encodeURIComponent;
-  /** The same key on every retry of one call, a new one for a new try of the work. */
-  const once = (k: string) => ({ "idempotency-key": `${d.runTag}.${k}`.replace(/[^A-Za-z0-9_.-]/g, "_").slice(0, 200) });
+  /** The same key on every retry of one call, a new one for a new try of the work. Zep refuses any key that is not a UUIDv4. */
+  const once = (k: string) => ({ "idempotency-key": fixedUuid(`${d.runTag}.${k}`) });
 
   const graphs = async (search: string, soft: boolean): Promise<{ name: string; uuid: string }[]> => {
     const out: { name: string; uuid: string }[] = [];

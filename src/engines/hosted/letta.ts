@@ -26,8 +26,8 @@ import { WINDOW_TURNS } from "./shape.ts";
  *   (docs.letta.com/api, Run Tool For Agent). The direct search routes are
  *   gone: POST /v1/passages/search answers 410 "retired on Letta Cloud",
  *   and the reference lists no other but a plain text filter. The tool's
- *   answer has no published shape, so it is read as given: a list's items,
- *   or the text's own lines.
+ *   answer has no published shape. On 2026-12-30 it was a list as Python prints
+ *   it, each item with its passage in `content`.
  *
  * One agent a conversation, deleted after its questions: the Free plan
  * holds 3 (docs.letta.com/pricing), so at most 2 run at once here. Built in
@@ -37,18 +37,53 @@ import { WINDOW_TURNS } from "./shape.ts";
 
 export const LETTA_BASE = "https://api.letta.com";
 const TOOL = "archival_memory_search";
+/** Letta makes no agent without a model. This run never has the agent think, so none is called. */
+const MODEL = "openai/gpt-4o-mini";
 const TRIES = 3;
 
-/** The tool's answer as lines: JSON when it is JSON (a list, or an object holding one), else its text. */
+/** Letta's tool answers with Python's own print of a list ('text', None, True), which JSON.parse refuses: the same value as JSON text. */
+function pythonToJson(t: string): string {
+  const ESC: Record<string, string> = { n: "\n", t: "\t", r: "\r", "\\": "\\", "'": "'", '"': '"' };
+  let out = "";
+  for (let i = 0; i < t.length; ) {
+    const q = t[i]!;
+    if (q !== "'" && q !== '"') {
+      const word = /^(?:None|True|False)\b/.exec(t.slice(i, i + 6))?.[0];
+      out += word ? { None: "null", True: "true", False: "false" }[word] : q;
+      i += word?.length ?? 1;
+      continue;
+    }
+    let s = "";
+    for (i++; i < t.length && t[i] !== q; i++) {
+      if (t[i] !== "\\") {
+        s += t[i];
+        continue;
+      }
+      const code = /^(?:x([0-9a-f]{2})|u([0-9a-f]{4})|U([0-9a-f]{8}))/i.exec(t.slice(i + 1, i + 10));
+      if (code) s += String.fromCodePoint(parseInt(code[1] ?? code[2] ?? code[3]!, 16));
+      else s += ESC[t[i + 1]!] ?? `\\${t[i + 1]}`;
+      i += code?.[0].length ?? 1;
+    }
+    i++;
+    out += JSON.stringify(s);
+  }
+  return out;
+}
+
+/** The tool's answer as lines: a list, or an object holding one, in JSON or as Python prints it; else its text. */
 export function lettaLines(ret: unknown): string[] {
   let v = ret;
   if (typeof v === "string") {
     const t = v.trim();
-    try {
-      v = JSON.parse(t);
-    } catch {
-      return t.split(/\n{2,}/).map((x) => x.trim()).filter(Boolean);
-    }
+    const read = [(x: string) => x, pythonToJson].flatMap((as) => {
+      try {
+        return [JSON.parse(as(t)) as unknown];
+      } catch {
+        return [];
+      }
+    });
+    if (!read.length) return t.split(/\n{2,}/).map((x) => x.trim()).filter(Boolean);
+    v = read[0];
   }
   // Some tools answer a pair, the results and their count.
   if (Array.isArray(v) && v.length === 2 && Array.isArray(v[0]) && typeof v[1] === "number") v = v[0];
@@ -80,7 +115,7 @@ export function lettaEngine(d: HostedDeps): BenchEngine {
     if (known) return known;
     const found = (await agents(`name=${id(user)}`, false)).find((a) => a.name === user);
     if (found) return (c.hosted.refs[user] = found.id);
-    const r = await c.call("POST", "/v1/agents", "other", { body: { name: user, tags: [`bench-${d.runTag}`], tools: [TOOL], include_base_tools: false, memory_blocks: [] } });
+    const r = await c.call("POST", "/v1/agents", "other", { body: { name: user, model: MODEL, tags: [`bench-${d.runTag}`], tools: [TOOL], include_base_tools: false, memory_blocks: [] } });
     const made = str(r.json?.id);
     if (!ok(r) || !made) throw new Error(`Letta did not make an agent (HTTP ${r.status})${c.usage.lastError ? `: ${c.usage.lastError}` : ""}. The Free plan holds 3 agents.`);
     return (c.hosted.refs[user] = made);

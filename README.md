@@ -141,7 +141,7 @@ Approximate, from the site's runs at December 2026 list prices. Check current pr
 
 The same 1,540 questions, answer and judge prompts, GPT-4o mini as answer model and judge, scoring, latency and build time figures as the runs above, on twelve more systems. Each is set up as its own maker sets it up: the maker's published LoCoMo code where there is some, its documentation where not. The header of each file in `src/engines/hosted/` and `python/` lists the pages followed and every place the run differs from them.
 
-**No results yet.** Coere has not run these systems with this runner. Every adapter is tested on a stand in for its API built from the maker's published reference, and LangMem and Graphiti are tested as the real libraries on a stand in for OpenAI. None has met the real service from this code, so start with `--conversations 1` and look at the answers before a whole run.
+**No results yet.** Coere has not run these systems with this runner. Every adapter is tested on a stand in for its API built from the maker's published reference, and LangMem and Graphiti are tested as the real libraries on a stand in for OpenAI. Supermemory, Zep and Letta have also saved, searched and deleted a two session chat on the real service (30 December 2026). The others have not met theirs, so start with `--conversations 1` and look at the answers before a whole run.
 
 ### Run one
 

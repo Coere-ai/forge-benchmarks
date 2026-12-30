@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { quotaRefusal } from "./types.ts";
 import { requestCap, tokensOf } from "./rates.ts";
 import { ENGINES } from "./makers.ts";
@@ -66,6 +67,12 @@ const TIMEOUT_MS = 120_000;
 export const SETTLE_MS = 15 * 60_000;
 /** Failed adds in a row after which the run stops. */
 export const FAILS_IN_A_ROW = 10;
+
+/** A UUIDv4 made from a text, so the same call sent again carries the same one. */
+export function fixedUuid(text: string): string {
+  const h = createHash("sha256").update(text).digest("hex");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
 
 export const ok = (r: Pick<Reply, "status">): boolean => r.status >= 200 && r.status < 300;
 export const str = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v : null);

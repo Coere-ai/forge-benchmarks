@@ -115,6 +115,9 @@ export const MAKERS: Record<HostedEngineId, Maker> = {
           const graph = /\/graphs\/g:([^/]+)/.exec(decodeURIComponent(s.path))?.[1];
           if (s.path.endsWith("/project")) return yes({ uuid: "p" });
           if (s.path.endsWith("/graphs/list")) return yes({ items: [...w.names].filter((n) => n.includes(String(s.body.search ?? ""))).map((name) => ({ name, uuid: `g:${name}` })) });
+          // As the real one: a key that is not a UUIDv4 is refused.
+          const once = s.headers["idempotency-key"];
+          if (once && !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(once)) return { status: 400, body: { message: "Idempotency-Key must be a UUIDv4" } };
           if (s.method === "POST" && s.path.endsWith("/graphs")) {
             w.names.add(String(s.body.name));
             return { status: 201, body: { uuid: `g:${String(s.body.name)}` } };
@@ -141,6 +144,7 @@ export const MAKERS: Record<HostedEngineId, Maker> = {
           const agent = /\/v1\/agents\/a:([^/]+)/.exec(decodeURIComponent(s.path))?.[1];
           if (s.method === "GET") return yes([...w.names].filter((n) => (s.url.searchParams.get("name") ? n === s.url.searchParams.get("name") : true)).map((name) => ({ name, id: `a:${name}` })));
           if (s.path === "/v1/agents") {
+            if (!s.body.model) return { status: 400, body: { detail: "Must specify either model or llm_config in request" } };
             w.names.add(String(s.body.name));
             return yes({ id: `a:${String(s.body.name)}` });
           }
