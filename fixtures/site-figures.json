@@ -1,5 +1,5 @@
 {
-  "$comment": "The LoCoMo figures coere.ai shows, copied from the site's frozen source file (src/site/content/forge-benchmark.ts, FROZEN 2026-12-10, Mem0 runs added 2026-12-11). test/recompute.test.ts checks that scripts/recompute.ts gets every one of them from results/. Derived values are given as the site states them in its comments.",
+  "$comment": "The LoCoMo figures coere.ai showed for Coere Forge 1.0 against Mem0, copied from the site's frozen source file (src/site/content/forge-benchmark.ts, FROZEN 2026-12-10, Mem0 runs added 2026-12-11). test/recompute.test.ts checks that scripts/recompute.ts gets every one of them from results/. forge4 holds version 4.0's. Derived values are given as the site states them in its comments.",
   "questions": 1540,
   "categoryCounts": { "single-hop": 841, "multi-hop": 282, "temporal": 321, "open-domain": 96 },
   "runs": {
@@ -42,5 +42,30 @@
     "perThousandSessions": { "forge": 0.71, "mem0Oss": 11.03, "mem0OssMetered": 23.3, "mem0OssHaiku": 16.33, "mem0OssHaikuMetered": 20.85 },
     "perThousandAdds": { "forge": 0.71, "mem0Oss": 1.0 },
     "runConcurrency": { "forge": 4, "mem0": 3 }
+  },
+  "forge4": {
+    "$comment": "Coere Forge 4.0 and the other systems, 29 to 31 December 2026: the figures the README gives, checked against results/. categories are correct answers in the order single-hop, multi-hop, temporal, open-domain. paired is [only Coere Forge right, only the other right], against f4-run-1 and f4-run-2.",
+    "runs": {
+      "f4-run-1": {"correct": 1211, "categories": [729, 175, 262, 45], "contextTokens": 1395},
+      "f4-run-2": {"correct": 1221, "categories": [727, 189, 257, 48], "contextTokens": 1487},
+      "ad47a1fe": {"correct": 1039, "started": "2026-12-29T19:28:36Z", "finished": "2026-12-29T19:37:35Z", "p50Ms": 153, "p95Ms": 451, "contextTokens": 1992, "buildTimeSeconds": 1259, "searchSeconds": 305.1, "buildMicros": 386876},
+      "ae14a005": {"correct": 1064, "started": "2026-12-29T19:38:21Z", "finished": "2026-12-29T19:47:29Z", "p50Ms": 166, "p95Ms": 536, "contextTokens": 1992, "buildTimeSeconds": 1299, "searchSeconds": 343.5, "buildMicros": 385814},
+      "284f9bc6": {"correct": 1075, "started": "2026-12-30T03:29:57Z", "finished": "2026-12-30T03:38:14Z", "p50Ms": 148, "p95Ms": 469, "contextTokens": 1992, "buildTimeSeconds": 1180, "searchSeconds": 310.3, "buildMicros": 388757},
+      "82ab7df5": {"correct": 1199, "categories": [732, 189, 238, 40], "started": "2026-12-30T18:11:39Z", "finished": "2026-12-30T18:58:56Z", "p50Ms": 2449, "p95Ms": 6476, "contextTokens": 7906, "buildTimeSeconds": 8195, "searchSeconds": 4852.6},
+      "d4a7de3f": {"correct": 1196, "categories": [724, 199, 222, 51], "started": "2026-12-30T18:15:28Z", "finished": "2026-12-30T19:33:14Z", "p50Ms": 521, "p95Ms": 800, "contextTokens": 3578, "buildTimeSeconds": 13531, "searchSeconds": 862.6},
+      "dd1596ff": {"correct": 1187, "categories": [702, 204, 232, 49], "started": "2026-12-30T18:21:29Z", "finished": "2026-12-30T21:54:54Z", "p50Ms": 311, "p95Ms": 692, "contextTokens": 733, "buildTimeSeconds": 47337, "searchSeconds": 582.3, "pickups": 1},
+      "53ac4552": {"correct": 1147, "categories": [724, 165, 220, 38], "started": "2026-12-30T18:04:09Z", "finished": "2026-12-30T18:43:12Z", "p50Ms": 340, "p95Ms": 553, "contextTokens": 1203, "buildTimeSeconds": 2997, "searchSeconds": 572.5}
+    },
+    "forge": {"bestScore": 79.3, "bestRun": "f4-run-2", "contextTokens": 1441, "p50Ms": 155.7, "p95Ms": 485.3, "buildSeconds": 1246, "searchSeconds": 319.6, "wholeSeconds": 1565.6, "buildUsd": 0.26, "buildUsdMetered": 0.2116, "buildUsdEstimated": 0.05},
+    "tuned": {"questions": 762, "correct": [599, 602]},
+    "unseen": {"questions": 778, "correct": [612, 619]},
+    "timesFaster": {"zep": 30, "mem0Platform": 9, "supermemory": 9, "cognee": 8, "letta": 2},
+    "wholeSeconds": {"zep": 47919, "mem0Platform": 14534, "supermemory": 14394, "cognee": 13048, "letta": 3570},
+    "listPriceUsd": {"zep": 15.27, "supermemory": 1.12, "cognee": 1.28, "letta": 0},
+    "aiCost": {"timesLessThanMem0Oss": 23, "timesLessThanMem0OssHaiku": 34, "timesLessThanMem0Platform": 45, "timesLessPerSaveThanMem0Docs": 7},
+    "searchTimesFaster": {"mem0Oss": 22, "mem0OssHaiku": 7, "mem0Platform": 1.7},
+    "paired": {"mem0Oss": [[347, 109], [349, 101]], "mem0Platform": [[401, 108], [401, 98]], "supermemory": [[161, 146], [159, 134]], "cognee": [[149, 137], [152, 130]], "zep": [[186, 162], [178, 144]], "letta": [[178, 114], [182, 108]]},
+    "z": {"cognee": [0.71, 1.31], "supermemory": [0.86, 1.46], "zep": [1.29, 1.89], "letta": [3.75, 4.35], "mem0Oss": [11.15, 11.69], "mem0Platform": [12.99, 13.56]},
+    "clearlyAhead": ["letta", "mem0Oss", "mem0OssHaiku", "mem0Platform"]
   }
 }

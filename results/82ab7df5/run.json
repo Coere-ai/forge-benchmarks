@@ -1,0 +1,79 @@
+{
+  "id": "82ab7df5-e6a5-42a6-a6b5-760919963b8d",
+  "short": "82ab7df5",
+  "system": "cognee",
+  "label": "Cognee Cloud, starting credit",
+  "status": "done",
+  "startedAt": "2026-12-30T18:11:39.651Z",
+  "finishedAt": "2026-12-30T18:58:56.271Z",
+  "dataset": {
+    "name": "LoCoMo locomo10.json",
+    "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "categories": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "questions": 1540,
+    "conversations": 10,
+    "seed": 1
+  },
+  "answerModel": "gpt-4o-mini",
+  "judgeModel": "gpt-4o-mini",
+  "prompts": "Mem0 evaluation code at mem0ai/mem0@aae5989: ANSWER_PROMPT (answer), ACCURACY_PROMPT (judge, JSON mode)",
+  "temperature": 0,
+  "mode": "memory",
+  "location": "a cloud machine, not Coere's server: every call to the maker's API crossed the internet",
+  "concurrency": 4,
+  "questionWidth": 4,
+  "passes": 3,
+  "versions": {
+    "engine": "Cognee Cloud (Cognee Cloud api v1)",
+    "plan": "Standard, $10 of credit to start"
+  },
+  "answerJudgeUsage": {
+    "calls": 3080,
+    "micros": 2127098,
+    "inputTokens": 14041711,
+    "cachedTokens": 133760,
+    "outputTokens": 17968
+  },
+  "build": {
+    "hosted": {
+      "adds": 272,
+      "addRequests": 272,
+      "addMessages": 5882,
+      "addsFailed": 0,
+      "eventsFailed": 0,
+      "polls": 0,
+      "searches": 1540,
+      "searchesFailed": 0,
+      "searchResults": 555559,
+      "throttled": {
+        "add": 0,
+        "poll": 0,
+        "search": 0,
+        "other": 0
+      },
+      "throttleWaitMs": 0,
+      "serverErrors": 2,
+      "deletes": 10,
+      "addUnit": "session",
+      "tokensSent": 232867,
+      "used": {
+        "unit": "millionths of a dollar",
+        "amount": 1278439
+      }
+    },
+    "listPrice": {
+      "usd": 1.278439,
+      "note": "By our count of tokens in and out, at Cognee Cloud's list price of $0.10 per million."
+    },
+    "pickups": 0,
+    "sessionsAdded": 272,
+    "addsFailed": 0,
+    "timings": "timings.json.gz: addRequestMs (each accepted add request's round trip), searchableMs (request until its memories could be searched)"
+  },
+  "harness": "This repository's runner (src/)"
+}

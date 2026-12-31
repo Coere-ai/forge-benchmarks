@@ -1,0 +1,63 @@
+{
+  "id": "f4-run-2",
+  "short": "f4-run-2",
+  "system": "coere-forge",
+  "label": "Coere Forge 4.0, finished engine with original messages on, run 2 of 2",
+  "status": "done",
+  "startedAt": null,
+  "finishedAt": null,
+  "ranOn": "2026-12-31",
+  "dataset": {
+    "name": "LoCoMo locomo10.json",
+    "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "categories": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "questions": 1540,
+    "conversations": 10,
+    "seed": 1
+  },
+  "answerModel": "gpt-4o-mini",
+  "judgeModel": "gpt-4o-mini",
+  "prompts": "Mem0 evaluation code at mem0ai/mem0@aae5989: ANSWER_PROMPT (answer), ACCURACY_PROMPT (judge, JSON mode)",
+  "temperature": 0,
+  "mode": "memory",
+  "location": "Coere's own test setup: the engine's code and its database on one machine, not the live service",
+  "concurrency": null,
+  "questionWidth": null,
+  "passes": null,
+  "versions": {
+    "coereForge": "the finished 4.0 engine, 31 December 2026, with original messages on (off by default)"
+  },
+  "contextTokens": {
+    "total": 2289735,
+    "questions": 1540,
+    "note": "Counted over the run, not kept for each question."
+  },
+  "notRecorded": [
+    "latency_ms",
+    "context_tokens",
+    "memories",
+    "answer_micros",
+    "judge_micros",
+    "saved_at_ms"
+  ],
+  "tunedOn": [
+    "conv-26",
+    "conv-30",
+    "conv-41",
+    "conv-42",
+    "conv-43"
+  ],
+  "build": {
+    "buildMicros": 211600,
+    "buildNote": "Metered: reading every session with Claude Haiku 5.5. The short lists Coere Forge keeps for questions that need several facts are not in it: see forgeListsUsdPerThousandAdds in external-inputs.json.",
+    "adds": 544,
+    "addsFailed": 0,
+    "sessionsAdded": 544
+  },
+  "harness": "Coere's own test setup, with this repository's questions, prompts, answer model, judge and scoring"
+}

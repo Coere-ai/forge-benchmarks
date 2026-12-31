@@ -503,7 +503,7 @@ describe("one conversation through the runner, on each maker's fake", () => {
       const totals = await runLocomo({ data, questions: data.questions, engine, model, settings, existing: new Set(), save: (r) => rows.push(r), log: () => {}, ingested: {}, onIngested: () => {} });
       await engine.cleanup!();
       assert.equal(rows.length, 2);
-      assert.ok(rows.every((r) => r.verdict && r.memories > 0 && r.latency_ms! >= 100));
+      assert.ok(rows.every((r) => r.verdict && r.memories! > 0 && r.latency_ms! >= 100));
       assert.ok(answers.every((p) => /support group/.test(p)), "the maker's memories are in the answer prompt");
       const speaker = id === "memos";
       assert.ok(answers.every((p) => p.includes(SHARED_LINE) !== speaker));

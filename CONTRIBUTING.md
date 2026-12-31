@@ -13,11 +13,11 @@ not add up, please open an issue.
 - **Your own run differs.** Open an issue with your `run.json` (it holds no
   keys), the output of `npm run recompute -- runs/<id>`, the date, and
   roughly where you ran from. Expect some run-to-run variation (our two
-  Coere Forge runs differ by 11 correct answers), and read "Known
-  differences" in the README first, especially "Dates".
-- **Mem0.** If you work on Mem0 and want a setting changed for a rerun
-  (another plan, model or option), say which. We would rather run Mem0 the
-  way Mem0 intends.
+  Coere Forge 4.0 runs differ by 10 correct answers), and read "Limits of
+  the comparison" in the README first, especially "Dates".
+- **Your own product.** If you work on one of these systems and want a
+  setting changed for a rerun (another plan, model or option), say which. We
+  would rather run it the way you intend.
 
 Never paste API keys, and remove any key-like text from logs before you
 post them.

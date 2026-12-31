@@ -110,12 +110,12 @@ export interface Row {
   bleu1: number | null;
   /** The slower of the two speakers' context requests, ms (both are sent at once); the one request where one memory holds both. */
   latency_ms: number | null;
-  /** About 4 characters a token, of the context the answer prompt received. */
-  context_tokens: number;
+  /** About 4 characters a token, of the context the answer prompt received. Null, like the four below, where the run did not keep it (run.json, notRecorded). */
+  context_tokens: number | null;
   /** Memories returned, both speakers together. */
-  memories: number;
-  answer_micros: number;
-  judge_micros: number;
+  memories: number | null;
+  answer_micros: number | null;
+  judge_micros: number | null;
   /** When the row was saved, Unix ms (the build-time figure reads these). */
-  saved_at_ms: number;
+  saved_at_ms: number | null;
 }

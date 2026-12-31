@@ -63,5 +63,269 @@
   "runConcurrency": {
     "forge": 4,
     "mem0": 3
+  },
+  "forge4": {
+    "forge": {
+      "bestScore": 79.28571428571429,
+      "bestRun": "f4-run-2",
+      "runs": [
+        {
+          "run": "f4-run-1",
+          "correct": 1211,
+          "score": 78.63636363636364,
+          "contextTokens": 1395
+        },
+        {
+          "run": "f4-run-2",
+          "correct": 1221,
+          "score": 79.28571428571429,
+          "contextTokens": 1487
+        }
+      ],
+      "contextTokens": 1441,
+      "tuned": [
+        {
+          "questions": 762,
+          "correct": 599
+        },
+        {
+          "questions": 762,
+          "correct": 602
+        }
+      ],
+      "unseen": [
+        {
+          "questions": 778,
+          "correct": 612
+        },
+        {
+          "questions": 778,
+          "correct": 619
+        }
+      ],
+      "p50Ms": 155.66666666666666,
+      "p95Ms": 485.3333333333333,
+      "buildSeconds": 1246,
+      "searchSeconds": 319.6,
+      "wholeSeconds": 1565.6,
+      "buildUsd": 0.26056,
+      "buildUsdMetered": 0.2116,
+      "buildUsdEstimated": 0.048960000000000004,
+      "usdPerThousandAdds": 0.47897058823529415
+    },
+    "others": {
+      "cognee": {
+        "run": "82ab7df5",
+        "correct": 1199,
+        "score": 77.85714285714286,
+        "contextTokens": 7906,
+        "p50Ms": 2449,
+        "p95Ms": 6476,
+        "buildSeconds": 8195,
+        "searchSeconds": 4852.6,
+        "wholeSeconds": 13047.6,
+        "forgeTimesFaster": 8,
+        "forgeSearchTimesFaster": 15.7,
+        "listPriceUsd": 1.278439,
+        "paired": [
+          {
+            "run": "f4-run-1",
+            "onlyForge": 149,
+            "onlyOther": 137,
+            "z": 0.71
+          },
+          {
+            "run": "f4-run-2",
+            "onlyForge": 152,
+            "onlyOther": 130,
+            "z": 1.31
+          }
+        ],
+        "forgeClearlyAhead": false
+      },
+      "supermemory": {
+        "run": "d4a7de3f",
+        "correct": 1196,
+        "score": 77.66233766233766,
+        "contextTokens": 3578,
+        "p50Ms": 521,
+        "p95Ms": 800,
+        "buildSeconds": 13531,
+        "searchSeconds": 862.6,
+        "wholeSeconds": 14393.6,
+        "forgeTimesFaster": 9,
+        "forgeSearchTimesFaster": 3.3,
+        "listPriceUsd": 1.118445,
+        "paired": [
+          {
+            "run": "f4-run-1",
+            "onlyForge": 161,
+            "onlyOther": 146,
+            "z": 0.86
+          },
+          {
+            "run": "f4-run-2",
+            "onlyForge": 159,
+            "onlyOther": 134,
+            "z": 1.46
+          }
+        ],
+        "forgeClearlyAhead": false
+      },
+      "zep": {
+        "run": "dd1596ff",
+        "correct": 1187,
+        "score": 77.07792207792208,
+        "contextTokens": 733,
+        "p50Ms": 311,
+        "p95Ms": 692,
+        "buildSeconds": 47337,
+        "searchSeconds": 582.3,
+        "wholeSeconds": 47919.3,
+        "forgeTimesFaster": 30,
+        "forgeSearchTimesFaster": 1.9,
+        "listPriceUsd": 15.27,
+        "paired": [
+          {
+            "run": "f4-run-1",
+            "onlyForge": 186,
+            "onlyOther": 162,
+            "z": 1.29
+          },
+          {
+            "run": "f4-run-2",
+            "onlyForge": 178,
+            "onlyOther": 144,
+            "z": 1.89
+          }
+        ],
+        "forgeClearlyAhead": false
+      },
+      "letta": {
+        "run": "53ac4552",
+        "correct": 1147,
+        "score": 74.48051948051948,
+        "contextTokens": 1203,
+        "p50Ms": 340,
+        "p95Ms": 553,
+        "buildSeconds": 2997,
+        "searchSeconds": 572.5,
+        "wholeSeconds": 3569.5,
+        "forgeTimesFaster": 2,
+        "forgeSearchTimesFaster": 2.1,
+        "listPriceUsd": 0,
+        "paired": [
+          {
+            "run": "f4-run-1",
+            "onlyForge": 178,
+            "onlyOther": 114,
+            "z": 3.75
+          },
+          {
+            "run": "f4-run-2",
+            "onlyForge": 182,
+            "onlyOther": 108,
+            "z": 4.35
+          }
+        ],
+        "forgeClearlyAhead": true
+      },
+      "mem0Oss": {
+        "run": "3730dd52",
+        "correct": 973,
+        "score": 63.18181818181818,
+        "contextTokens": 1403,
+        "p50Ms": 3486,
+        "p95Ms": 7754,
+        "buildSeconds": null,
+        "searchSeconds": 6089.2,
+        "wholeSeconds": null,
+        "forgeTimesFaster": null,
+        "forgeSearchTimesFaster": 22.3,
+        "listPriceUsd": null,
+        "paired": [
+          {
+            "run": "f4-run-1",
+            "onlyForge": 347,
+            "onlyOther": 109,
+            "z": 11.15
+          },
+          {
+            "run": "f4-run-2",
+            "onlyForge": 349,
+            "onlyOther": 101,
+            "z": 11.69
+          }
+        ],
+        "forgeClearlyAhead": true
+      },
+      "mem0OssHaiku": {
+        "run": "0363416c",
+        "correct": 954,
+        "score": 61.94805194805195,
+        "contextTokens": 1278,
+        "p50Ms": 1214,
+        "p95Ms": 2625,
+        "buildSeconds": null,
+        "searchSeconds": 2128.6,
+        "wholeSeconds": null,
+        "forgeTimesFaster": null,
+        "forgeSearchTimesFaster": 7.7,
+        "listPriceUsd": null,
+        "paired": [
+          {
+            "run": "f4-run-1",
+            "onlyForge": 360,
+            "onlyOther": 103,
+            "z": 11.94
+          },
+          {
+            "run": "f4-run-2",
+            "onlyForge": 363,
+            "onlyOther": 96,
+            "z": 12.46
+          }
+        ],
+        "forgeClearlyAhead": true
+      },
+      "mem0Platform": {
+        "run": "8d1b8777",
+        "correct": 918,
+        "score": 59.61038961038961,
+        "contextTokens": 955,
+        "p50Ms": 277,
+        "p95Ms": 462,
+        "buildSeconds": 14067,
+        "searchSeconds": 467.3,
+        "wholeSeconds": 14534.3,
+        "forgeTimesFaster": 9,
+        "forgeSearchTimesFaster": 1.7,
+        "listPriceUsd": null,
+        "paired": [
+          {
+            "run": "f4-run-1",
+            "onlyForge": 401,
+            "onlyOther": 108,
+            "z": 12.99
+          },
+          {
+            "run": "f4-run-2",
+            "onlyForge": 401,
+            "onlyOther": 98,
+            "z": 13.56
+          }
+        ],
+        "forgeClearlyAhead": true
+      }
+    },
+    "aiCost": {
+      "mem0OssUsd": 6,
+      "mem0OssHaikuUsd": 8.883895374008066,
+      "mem0PlatformUsd": 11.8385,
+      "timesLessThanMem0Oss": 23,
+      "timesLessThanMem0OssHaiku": 34,
+      "timesLessThanMem0Platform": 45,
+      "timesLessPerSaveThanMem0Docs": 7
+    }
   }
 }

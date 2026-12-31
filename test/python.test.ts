@@ -69,7 +69,7 @@ describe("one conversation through the real library, on a stand in for OpenAI", 
         await runLocomo({ data, questions: data.questions, engine, model, settings, existing: new Set(), save: (r) => rows.push(r), log: () => {}, ingested: {}, onIngested: () => {} });
         const shared = system === "graphiti";
         assert.equal(rows.length, 2);
-        assert.ok(rows.every((r) => r.verdict && r.memories > 0 && r.latency_ms !== null));
+        assert.ok(rows.every((r) => r.verdict && r.memories! > 0 && r.latency_ms !== null));
         assert.ok(answers.some((a) => /lake sunrise|charity race/.test(a)), "what the library kept is in the answer prompt");
         assert.ok(answers.every((a) => a.includes(SHARED_LINE) === shared));
         if (shared) assert.match(answers[0]!, /2023-05-08: /, "a fact's own date is listed with it");

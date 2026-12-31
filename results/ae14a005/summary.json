@@ -1,0 +1,42 @@
+{
+  "id": "ae14a005-b08e-472e-a637-4cbb0731906a",
+  "system": "coere-forge",
+  "questions": 1540,
+  "correct": 1064,
+  "accuracy": 69.0909090909091,
+  "categories": {
+    "multi-hop": {
+      "n": 282,
+      "correct": 176,
+      "accuracy": 62.411
+    },
+    "open-domain": {
+      "n": 96,
+      "correct": 41,
+      "accuracy": 42.708
+    },
+    "single-hop": {
+      "n": 841,
+      "correct": 616,
+      "accuracy": 73.246
+    },
+    "temporal": {
+      "n": 321,
+      "correct": 231,
+      "accuracy": 71.963
+    }
+  },
+  "p50Ms": 166,
+  "p95Ms": 536,
+  "contextTokens": 1992,
+  "memoriesPerQuestion": 75.31948051948052,
+  "f1": 0.482753204545453,
+  "bleu1": 0.36036402142857143,
+  "answerJudgeMicros": 694605,
+  "startedAt": "2026-12-29T19:38:21.250Z",
+  "finishedAt": "2026-12-29T19:47:29.788Z",
+  "fullRunSeconds": 549,
+  "concurrency": 4,
+  "buildTimeSeconds": 1299,
+  "searchSeconds": 343.5
+}

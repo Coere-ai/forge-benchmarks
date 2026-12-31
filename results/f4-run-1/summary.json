@@ -1,0 +1,42 @@
+{
+  "id": "f4-run-1",
+  "system": "coere-forge",
+  "questions": 1540,
+  "correct": 1211,
+  "accuracy": 78.63636363636364,
+  "categories": {
+    "multi-hop": {
+      "n": 282,
+      "correct": 175,
+      "accuracy": 62.057
+    },
+    "open-domain": {
+      "n": 96,
+      "correct": 45,
+      "accuracy": 46.875
+    },
+    "single-hop": {
+      "n": 841,
+      "correct": 729,
+      "accuracy": 86.683
+    },
+    "temporal": {
+      "n": 321,
+      "correct": 262,
+      "accuracy": 81.62
+    }
+  },
+  "p50Ms": null,
+  "p95Ms": null,
+  "contextTokens": 1395,
+  "memoriesPerQuestion": null,
+  "f1": 0.5539799272727248,
+  "bleu1": 0.41562603116883123,
+  "answerJudgeMicros": null,
+  "startedAt": null,
+  "finishedAt": null,
+  "fullRunSeconds": null,
+  "concurrency": null,
+  "buildTimeSeconds": null,
+  "searchSeconds": null
+}

@@ -37,5 +37,6 @@
   "finishedAt": "2026-12-11T03:42:45.584Z",
   "fullRunSeconds": 3856,
   "concurrency": 3,
-  "buildTimeSeconds": 8559
+  "buildTimeSeconds": 8559,
+  "searchSeconds": 2128.6
 }

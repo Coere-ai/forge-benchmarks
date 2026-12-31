@@ -1,0 +1,79 @@
+{
+  "id": "d4a7de3f-f06b-4194-8aef-493d3c7d4983",
+  "short": "d4a7de3f",
+  "system": "supermemory",
+  "label": "Supermemory, hosted API, Free plan",
+  "status": "done",
+  "startedAt": "2026-12-30T18:15:28.614Z",
+  "finishedAt": "2026-12-30T19:33:14.883Z",
+  "dataset": {
+    "name": "LoCoMo locomo10.json",
+    "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "categories": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "questions": 1540,
+    "conversations": 10,
+    "seed": 1
+  },
+  "answerModel": "gpt-4o-mini",
+  "judgeModel": "gpt-4o-mini",
+  "prompts": "Mem0 evaluation code at mem0ai/mem0@aae5989: ANSWER_PROMPT (answer), ACCURACY_PROMPT (judge, JSON mode)",
+  "temperature": 0,
+  "mode": "memory",
+  "location": "a cloud machine, not Coere's server: every call to the maker's API crossed the internet",
+  "concurrency": 4,
+  "questionWidth": 4,
+  "passes": 3,
+  "versions": {
+    "engine": "Supermemory (api.supermemory.ai v5)",
+    "plan": "Free"
+  },
+  "answerJudgeUsage": {
+    "calls": 3080,
+    "micros": 1014260,
+    "inputTokens": 6678581,
+    "cachedTokens": 21120,
+    "outputTokens": 18020
+  },
+  "build": {
+    "hosted": {
+      "adds": 272,
+      "addRequests": 272,
+      "addMessages": 5882,
+      "addsFailed": 0,
+      "eventsFailed": 0,
+      "polls": 1781,
+      "searches": 1540,
+      "searchesFailed": 0,
+      "searchResults": 59823,
+      "throttled": {
+        "add": 0,
+        "poll": 0,
+        "search": 0,
+        "other": 0
+      },
+      "throttleWaitMs": 0,
+      "serverErrors": 0,
+      "deletes": 10,
+      "addUnit": "session",
+      "tokensSent": 216709,
+      "used": {
+        "unit": "millionths of a dollar",
+        "amount": 1118445
+      }
+    },
+    "listPrice": {
+      "usd": 1.118445,
+      "note": "By our count of the text sent and the searches, at Supermemory's list prices. The credit left on the account fell by the same $1.118 during the run."
+    },
+    "pickups": 0,
+    "sessionsAdded": 272,
+    "addsFailed": 0,
+    "timings": "timings.json.gz: addRequestMs (each accepted add request's round trip), searchableMs (request until its memories could be searched)"
+  },
+  "harness": "This repository's runner (src/)"
+}

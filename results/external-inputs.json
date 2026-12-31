@@ -17,6 +17,10 @@
     "value": { "searches": 3080, "openaiCalls": 6154, "embedTokens": 51574 },
     "source": "mem0ai 3.3.1's Memory.search embeds the question, then the names it finds in it in a second request. Counted by running its own code over LoCoMo's 1,540 questions (both speakers each): 6,154 OpenAI calls and 51,574 tokens (cl100k). Not from the run rows."
   },
+  "forgeListsUsdPerThousandAdds": {
+    "value": 0.09,
+    "source": "Coere's estimate, in dollars per 1,000 adds, of the part of Coere Forge 4.0's build that f4-run-2's meter did not cover: the short lists it keeps for questions that need several facts. For LoCoMo's 544 adds, about $0.05 beside $0.21 metered."
+  },
   "mem0DocsAddCost": {
     "value": { "lowUsdPerThousand": 3.55, "highUsdPerThousand": 5.34 },
     "source": "https://docs.mem0.ai/platform/pricing, checked 2026-12-11: Mem0's recommended models 'cost about $3.55 to $5.34 per 1,000 adds', billed by the model provider."

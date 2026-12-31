@@ -1,0 +1,49 @@
+{
+  "id": "284f9bc6-8f11-4c23-997e-69d39a86e609",
+  "short": "284f9bc6",
+  "system": "coere-forge",
+  "label": "Coere Forge 4.0 on the live service, run 3 of 3",
+  "status": "done",
+  "startedAt": "2026-12-30T03:29:57.287Z",
+  "finishedAt": "2026-12-30T03:38:14.638Z",
+  "dataset": {
+    "name": "LoCoMo locomo10.json",
+    "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "categories": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "questions": 1540,
+    "conversations": 10,
+    "seed": 1
+  },
+  "answerModel": "gpt-4o-mini",
+  "judgeModel": "gpt-4o-mini",
+  "prompts": "Mem0 evaluation code at mem0ai/mem0@aae5989: ANSWER_PROMPT (answer), ACCURACY_PROMPT (judge, JSON mode)",
+  "temperature": 0,
+  "mode": "memory",
+  "location": "Coere's own server, as the runs of 9 to 11 December",
+  "concurrency": 4,
+  "questionWidth": 4,
+  "passes": 3,
+  "versions": {
+    "coereForge": "4.0 as it was live on 29 and 30 December 2026, before original messages could be kept"
+  },
+  "answerJudgeUsage": {
+    "calls": 3080,
+    "micros": 694224,
+    "inputTokens": 4551218,
+    "cachedTokens": 8064,
+    "outputTokens": 18106
+  },
+  "build": {
+    "buildMicros": 388757,
+    "buildNote": "Coere Forge's AI API spend to build memory (its add calls), as metered by Coere. No servers, database or hosting.",
+    "adds": 544,
+    "addsFailed": 0,
+    "sessionsAdded": 544
+  },
+  "harness": "Coere's benchmark harness (the runner in src/ is its port); see README for how each system was called"
+}

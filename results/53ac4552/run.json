@@ -1,0 +1,79 @@
+{
+  "id": "53ac4552-6797-484d-ae6c-e093aacafe07",
+  "short": "53ac4552",
+  "system": "letta",
+  "label": "Letta archival search, hosted API, Free plan",
+  "status": "done",
+  "startedAt": "2026-12-30T18:04:09.070Z",
+  "finishedAt": "2026-12-30T18:43:12.307Z",
+  "dataset": {
+    "name": "LoCoMo locomo10.json",
+    "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "categories": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "questions": 1540,
+    "conversations": 10,
+    "seed": 1
+  },
+  "answerModel": "gpt-4o-mini",
+  "judgeModel": "gpt-4o-mini",
+  "prompts": "Mem0 evaluation code at mem0ai/mem0@aae5989: ANSWER_PROMPT (answer), ACCURACY_PROMPT (judge, JSON mode)",
+  "temperature": 0,
+  "mode": "memory",
+  "location": "a cloud machine, not Coere's server: every call to the maker's API crossed the internet",
+  "concurrency": 2,
+  "questionWidth": 4,
+  "passes": 3,
+  "versions": {
+    "engine": "Letta archival memory (api.letta.com v1)",
+    "plan": "Free"
+  },
+  "answerJudgeUsage": {
+    "calls": 3080,
+    "micros": 476296,
+    "inputTokens": 3011959,
+    "cachedTokens": 183808,
+    "outputTokens": 17809
+  },
+  "build": {
+    "hosted": {
+      "adds": 1095,
+      "addRequests": 1113,
+      "addMessages": 5882,
+      "addsFailed": 0,
+      "eventsFailed": 0,
+      "polls": 0,
+      "searches": 1564,
+      "searchesFailed": 0,
+      "searchResults": 7700,
+      "throttled": {
+        "add": 598,
+        "poll": 0,
+        "search": 3013,
+        "other": 1
+      },
+      "throttleWaitMs": 4910000,
+      "serverErrors": 2,
+      "deletes": 10,
+      "addUnit": "6 turns",
+      "tokensSent": 232981,
+      "used": {
+        "unit": "passages",
+        "amount": 1095
+      }
+    },
+    "listPrice": {
+      "usd": 0,
+      "note": "Letta lists no charge for storing or searching passages. Its agent, which is what it charges for, was not used."
+    },
+    "pickups": 0,
+    "sessionsAdded": 272,
+    "addsFailed": 0,
+    "timings": "timings.json.gz: addRequestMs (each accepted add request's round trip), searchableMs (request until its memories could be searched)"
+  },
+  "harness": "This repository's runner (src/)"
+}

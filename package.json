@@ -2,7 +2,7 @@
   "name": "forge-benchmarks",
   "version": "1.0.0",
   "private": true,
-  "description": "Reproducible LoCoMo runs of Coere Forge, Mem0 and twelve other memory systems: the runner, the raw results and the scripts that recompute every published number.",
+  "description": "LoCoMo runs of Coere Forge, Cognee, Supermemory, Zep, Letta and Mem0, and a runner for eight more memory systems: the code, the raw results and the scripts that recompute every published number.",
   "license": "MIT",
   "type": "module",
   "engines": {
